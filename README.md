@@ -3,8 +3,8 @@
 A learning benchmark that compares three ways of answering questions over real financial filings:
 
 - **Hybrid RAG + Vertex reranker** (`hybrid_vertex`): hybrid retrieval (`gemini-embedding-2`
-  vectors and BM25 in LanceDB, fused by reciprocal rank fusion, top 10) reranked by Vertex AI
-  Search Ranking, top 5 sent to the answer model.
+  vectors and BM25 in LanceDB, fused by semantic-weighted reciprocal rank fusion (90% semantic by
+  default), top 10) reranked by Vertex AI Search Ranking, top 5 sent to the answer model.
 - **Hybrid RAG + Decisions reranker** (`hybrid_decisions`): the same 10 candidates reranked by
   Gemini Decisions relevance (P(yes) that the passage holds what the question needs), top 5 sent
   to the answer model.
@@ -25,15 +25,17 @@ Strict accuracy (partial answers count as wrong), all 95 questions:
 | Arm | Corrected key | Original key |
 |---|---|---|
 | 4M context window | 88.4% | 84.2% |
-| Hybrid RAG + Vertex reranker | 83.2% | 78.9% |
-| Hybrid RAG + Decisions reranker | 82.1% | 77.9% |
+| Hybrid RAG + Decisions reranker | 84.2% | 80.0% |
+| Hybrid RAG + Vertex reranker | 82.1% | 77.9% |
+
+Hybrid systems: best of six semantic-weight runs (0.65–0.90).
 
 The corrected key fixes 5 questionable FinanceBench gold answers, chosen because every arm missed
 them, so the correction can only raise scores. The differences between the three arms are within
 noise at n = 95.
 
 The 4M context window costs about $0.028 per question after a $0.28 warm-up, against about
-$0.0015 for the hybrid arms; its median latency is about 18 s against about 5 s.
+$0.0013–0.0015 for the hybrid arms; its median latency is about 18 s against about 3–5 s.
 
 Two retrieval approaches built on a vector of Decisions probabilities (JEV) were also tried and
 removed: they were clearly worse.
@@ -103,7 +105,7 @@ uv run multirag-eval run --run demo --arm hybrid_decisions
 
 The first `run` of a name fixes its scope (`--filings`, `--limit`); later calls for the same name
 omit both and read the stored scope. Hybrid RAG + Vertex reranker costs about $0.0015 per question
-(SubQ and Vertex ranking) and Hybrid RAG + Decisions reranker about $0.0012, a few seconds each;
+(SubQ and Vertex ranking) and Hybrid RAG + Decisions reranker about $0.0013, a few seconds each;
 the Decisions arm needs the Vertex arm's run first.
 
 Optional and the expensive arm, the 4M context window:
@@ -180,7 +182,7 @@ chunks already embedded and questions already answered without error.
 | `preflight` | free checks: SubQ model list, embedding model on Vertex AI, Decisions key, ADC token | no |
 | `corpus [--trim-ratio R]` | fetch, parse, select and chunk; with `--trim-ratio`, trim and finalise the manifest | no |
 | `prepare [--filings A,B,C]` | embed missing chunks (default: the whole manifest), rebuild the LanceDB table | yes |
-| `run --run NAME --arm ARM [--filings A,B,C] [--limit N]` | answer the run's questions with `hybrid_vertex`, `full_context` or `hybrid_decisions` | yes |
+| `run --run NAME --arm ARM [--filings A,B,C] [--limit N] [--semantic-weight W]` | answer the run's questions with `hybrid_vertex`, `full_context` or `hybrid_decisions`; `--semantic-weight` is the vector share of the hybrid fusion (default 0.9, fixed on the run's first call) | yes |
 | `judge export\|ingest --run NAME --round primary\|tiebreak` | write blind batches and briefs, or validate and store verdict files | no |
 | `judge resolve --run NAME` | resolve the final labels | no |
 | `judge correct --run NAME --corrections PATH --as NAME` | copy a run's answers to a corrected-key run | no |

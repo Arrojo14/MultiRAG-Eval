@@ -10,7 +10,9 @@ from dashboard.api.preparation.models import IndexTable, PreparationStep
 from multirag_eval.retrieval.lance_index import TABLE_NAME
 from multirag_eval.store import Store
 
-LANCEDB_STORE = "LanceDB (embedded), vector + BM25 full-text, fused with RRF"
+LANCEDB_STORE = (
+    "LanceDB (embedded), vector + BM25 full-text, fused with weighted RRF, 90% semantic by default"
+)
 POPULATE_STEPS = [
     PreparationStep(
         command="uv run multirag-eval prepare [--filings A,B,C]",

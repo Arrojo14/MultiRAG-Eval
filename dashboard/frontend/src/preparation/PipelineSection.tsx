@@ -79,7 +79,7 @@ export function PipelineSection({ overview }: { overview: PreparationOverview })
         />
         <FlowStep
           title="Index in LanceDB"
-          detail="table chunks: vector search + BM25 full-text, fused with RRF (not Chroma); rebuilt by every prepare"
+          detail="table chunks: vector search + BM25 full-text, fused with weighted RRF, 90% semantic by default (not Chroma); rebuilt by every prepare"
           file="data/lancedb/"
           status={index.built ? 'pass' : 'pending'}
           statusText={index.built ? 'built' : 'not built yet'}
