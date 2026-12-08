@@ -40,9 +40,9 @@ def test_no_window_ever_holds_more_tokens_than_the_limit() -> None:
 
 
 def test_a_new_run_takes_the_flag_or_the_default_weight() -> None:
-    """Before the first `run` the flag sets the weight; without it the 0.85 default applies."""
+    """Before the first `run` the flag sets the weight; without it the 0.90 default applies."""
     assert resolve_semantic_weight("new", None, 0.5) == 0.5
-    assert resolve_semantic_weight("new", None, None) == DEFAULT_SEMANTIC_WEIGHT == 0.85
+    assert resolve_semantic_weight("new", None, None) == DEFAULT_SEMANTIC_WEIGHT == 0.90
 
 
 def test_a_stored_run_keeps_its_weight() -> None:
