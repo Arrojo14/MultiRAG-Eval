@@ -1,5 +1,6 @@
-"""The LanceDB chunk table with its BM25 index, and hybrid search."""
+"""The LanceDB chunk table with its BM25 index, and hybrid search with weighted RRF."""
 
+from collections import defaultdict
 from collections.abc import Mapping, Sequence
 
 import numpy as np
@@ -14,6 +15,8 @@ from multirag_eval.schemas import Chunk, ScoredChunk
 TABLE_NAME = "chunks"
 HYBRID_FETCH = 20
 HYBRID_KEEP = 10
+RRF_K = 60
+DEFAULT_SEMANTIC_WEIGHT = 0.5
 DISTANCE_TYPE = "cosine"
 
 _FTS_COLUMN = "text"
@@ -30,34 +33,102 @@ class ChunkIndex:
         self._table = table
 
     def search_hybrid(
-        self, vector: Sequence[float], question: str, doc_names: Sequence[str]
+        self,
+        vector: Sequence[float],
+        question: str,
+        doc_names: Sequence[str],
+        semantic_weight: float = DEFAULT_SEMANTIC_WEIGHT,
     ) -> list[ScoredChunk]:
-        """Fuse a cosine vector search and a BM25 search with RRF (k = 60).
+        """Fuse a cosine vector search and a BM25 search with RRF (k = 60), weighted.
 
-        RRF scores tie often, so the fetched hits are sorted by `(-score, chunk_id)` before
-        the best `HYBRID_KEEP` are kept.
+        The default weight runs LanceDB's own `RRFReranker`, the path of the published runs;
+        any other weight fuses the two searches with `fuse_weighted_rrf`. RRF scores tie often,
+        so the fused hits are sorted by `(-score, chunk_id)` before the best `HYBRID_KEEP` are
+        kept.
 
         Args:
             vector: The question's embedding.
             question: The question text; every golden question parses as an FTS query.
             doc_names: The filings searched.
+            semantic_weight: The vector search's share of the fusion, in [0, 1]; BM25 gets the
+                rest.
 
         Returns:
-            The best `HYBRID_KEEP` hits with their RRF score.
+            The best `HYBRID_KEEP` hits with their fused score.
         """
+        if semantic_weight == DEFAULT_SEMANTIC_WEIGHT:
+            return self._search_rrf_reranker(vector, question, doc_names)
+        where = _filter(doc_names)
+        vector_ids = self._search_vector(vector, where)
+        bm25_ids = self._search_bm25(question, where)
+        return fuse_weighted_rrf(vector_ids, bm25_ids, semantic_weight)[:HYBRID_KEEP]
+
+    def _search_rrf_reranker(
+        self, vector: Sequence[float], question: str, doc_names: Sequence[str]
+    ) -> list[ScoredChunk]:
+        """Search hybrid with LanceDB's equal-weight `RRFReranker`."""
         rows = (
             self._table.search(query_type="hybrid")
-            .vector(np.asarray(vector, dtype=np.float32))
+            .vector(_as_query_vector(vector))
             .text(question)
             # Cosine carries through only when set after `.text()`.
             .distance_type(DISTANCE_TYPE)
             .where(_filter(doc_names), prefilter=True)
-            .rerank(RRFReranker(return_score="all"))
+            .rerank(RRFReranker(K=RRF_K, return_score="all"))
             .limit(HYBRID_FETCH)
             .to_list()
         )
         hits = [ScoredChunk(row["chunk_id"], row["_relevance_score"]) for row in rows]
         return _sort(hits)[:HYBRID_KEEP]
+
+    def _search_vector(self, vector: Sequence[float], where: str) -> list[str]:
+        """Return the chunk_ids of the `HYBRID_FETCH` nearest chunks by cosine, best first."""
+        rows = (
+            self._table.search(_as_query_vector(vector), query_type="vector")
+            .distance_type(DISTANCE_TYPE)
+            .where(where, prefilter=True)
+            .select(["chunk_id"])
+            .limit(HYBRID_FETCH)
+            .to_list()
+        )
+        return [row["chunk_id"] for row in rows]
+
+    def _search_bm25(self, question: str, where: str) -> list[str]:
+        """Return the chunk_ids of the `HYBRID_FETCH` best BM25 matches, best first."""
+        rows = (
+            self._table.search(question, query_type="fts")
+            .where(where, prefilter=True)
+            .select(["chunk_id"])
+            .limit(HYBRID_FETCH)
+            .to_list()
+        )
+        return [row["chunk_id"] for row in rows]
+
+
+def fuse_weighted_rrf(
+    vector_ids: Sequence[str], bm25_ids: Sequence[str], semantic_weight: float
+) -> list[ScoredChunk]:
+    """Fuse two ranked lists with weighted RRF.
+
+    A chunk scores `w / (k + rank_vector) + (1 - w) / (k + rank_bm25)` with 1-based ranks,
+    summed over the lists it appears in. Scores are rounded to float32, as `RRFReranker`
+    stores them, so equal weights order chunks exactly as LanceDB does.
+
+    Args:
+        vector_ids: chunk_ids of the vector search, best first.
+        bm25_ids: chunk_ids of the BM25 search, best first.
+        semantic_weight: `w`, the vector list's share, in [0, 1].
+
+    Returns:
+        Every chunk of either list, sorted by `(-score, chunk_id)`.
+    """
+    scores: dict[str, float] = defaultdict(float)
+    for weight, ids in ((semantic_weight, vector_ids), (1 - semantic_weight, bm25_ids)):
+        for rank, chunk_id in enumerate(ids, start=1):
+            scores[chunk_id] += weight / (RRF_K + rank)
+    return _sort(
+        [ScoredChunk(chunk_id, float(np.float32(score))) for chunk_id, score in scores.items()]
+    )
 
 
 def build_chunk_index(
@@ -112,6 +183,11 @@ def open_chunk_index(db: DBConnection) -> ChunkIndex:
         ValueError: If the table does not exist yet.
     """
     return ChunkIndex(db.open_table(TABLE_NAME))
+
+
+def _as_query_vector(vector: Sequence[float]) -> np.ndarray:
+    """Return the query embedding as the table's float32."""
+    return np.asarray(vector, dtype=np.float32)
 
 
 def _filter(doc_names: Sequence[str]) -> str:

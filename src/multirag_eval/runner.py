@@ -12,7 +12,7 @@ from multirag_eval.corpus import build, financebench, rendering, selection
 from multirag_eval.corpus.build import CorpusPaths
 from multirag_eval.corpus.tokens import TokenCounter
 from multirag_eval.model_calls import ANSWER_SYSTEM_PROMPT, AuthError, build_question_message
-from multirag_eval.retrieval.lance_index import open_chunk_index
+from multirag_eval.retrieval.lance_index import DEFAULT_SEMANTIC_WEIGHT, open_chunk_index
 from multirag_eval.schemas import FULL_CONTEXT, Manifest, Question
 from multirag_eval.store import AnswerRecord, CallTag, RunScope, Store
 
@@ -43,6 +43,31 @@ def full_context_spacing_seconds(request_tokens: int) -> float:
     """
     requests_per_window = max(1, SUBQ_INPUT_TOKENS_PER_MINUTE // request_tokens)
     return RATE_LIMIT_WINDOW_SECONDS / requests_per_window + PACING_MARGIN_SECONDS
+
+
+def resolve_semantic_weight(
+    run_id: str, stored: RunScope | None, semantic_weight: float | None
+) -> float:
+    """Return a run's fusion weight: the stored one, else the flag's, else the default.
+
+    Args:
+        run_id: The run name.
+        stored: The run's stored scope; None before its first `run`.
+        semantic_weight: `--semantic-weight`, or None when not given.
+
+    Returns:
+        The weight the run's hybrid search uses.
+
+    Raises:
+        ValueError: If the flag differs from the stored weight.
+    """
+    if stored is None:
+        return DEFAULT_SEMANTIC_WEIGHT if semantic_weight is None else semantic_weight
+    if semantic_weight not in (None, stored.semantic_weight):
+        raise ValueError(
+            f"run {run_id} has semantic weight {stored.semantic_weight}: drop --semantic-weight"
+        )
+    return stored.semantic_weight
 
 
 class ArmAborted(Exception):
@@ -79,7 +104,12 @@ class Runner:
         self._sleep = sleep
 
     def run(
-        self, run_id: str, arm: str, doc_names: Sequence[str] | None, limit: int | None
+        self,
+        run_id: str,
+        arm: str,
+        doc_names: Sequence[str] | None,
+        limit: int | None,
+        semantic_weight: float | None,
     ) -> None:
         """Answer, one at a time, the run's questions without an answer free of error.
 
@@ -90,16 +120,19 @@ class Runner:
             arm: The arm.
             doc_names: `--filings`; None for the stored scope, or all manifest filings at first.
             limit: `--limit`: questions taken round-robin over the filings in the order given.
+            semantic_weight: `--semantic-weight`, the vector share of the hybrid fusion; None
+                for the stored weight, or `DEFAULT_SEMANTIC_WEIGHT` at first.
 
         Raises:
-            ValueError: If the flags change a stored scope, or the preparation is incomplete.
+            ValueError: If the flags change a stored scope or weight, or the preparation is
+                incomplete.
             ArmAborted: On a failed window guard, an uncached first full-context answer or
                 failures in this command on more than 20% of the run's questions.
             AuthError: If a provider refuses the credentials.
         """
         manifest = build.read_manifest(self._paths)
         questions = financebench.load_questions(self._paths.raw_file(financebench.QUESTIONS_PATH))
-        scope = self._resolve_scope(run_id, manifest, questions, doc_names, limit)
+        scope = self._resolve_scope(run_id, manifest, questions, doc_names, limit, semantic_weight)
         errors = self._store.read_answer_errors(run_id, arm)
         by_id = {question.question_id: question for question in questions}
         scoped = [by_id[question_id] for question_id in scope.question_ids]
@@ -137,9 +170,11 @@ class Runner:
         questions: Sequence[Question],
         doc_names: Sequence[str] | None,
         limit: int | None,
+        semantic_weight: float | None,
     ) -> RunScope:
         """Return the stored scope, or store a new one; flags that change it are an error."""
         stored = self._store.read_run(run_id)
+        weight = resolve_semantic_weight(run_id, stored, semantic_weight)
         if stored is not None and doc_names is None and limit is None:
             return stored
         by_name = {filing.doc_name: filing for filing in manifest.filings}
@@ -150,7 +185,7 @@ class Runner:
         ids = [question.question_id for question in in_scope]
         if limit is not None:
             ids = selection.take_round_robin([by_name[name] for name in given], in_scope, limit)
-        scope = RunScope([name for name in by_name if name in given], ids)
+        scope = RunScope([name for name in by_name if name in given], ids, weight)
         if stored is None:
             self._store.create_run(run_id, scope)
         elif scope != stored:
@@ -171,7 +206,8 @@ class Runner:
             missing := self._count_without_candidates(run_id, scope)
         ):
             raise ValueError(f"{missing} questions lack hybrid_vertex candidates")
-        return Arms(run_id, chunks, open_chunk_index(self._db), self._models, self._store)
+        index = open_chunk_index(self._db)
+        return Arms(run_id, chunks, index, scope.semantic_weight, self._models, self._store)
 
     def _count_without_candidates(self, run_id: str, scope: RunScope) -> int:
         """Count the run's questions without `hybrid_vertex` candidates."""

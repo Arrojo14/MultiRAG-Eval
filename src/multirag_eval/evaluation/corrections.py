@@ -174,7 +174,7 @@ def create_corrected_run(
     if unknown := ids - set(scope.question_ids):
         raise ValueError(f"questions not in run {source_run}: {sorted(unknown)}")
     question_ids = [q for q in scope.question_ids if q in ids]
-    store.create_run(target_run, RunScope(scope.filings, question_ids))
+    store.create_run(target_run, RunScope(scope.filings, question_ids, scope.semantic_weight))
     answers = store.read("SELECT * FROM answers WHERE run_id = ?", (source_run,))
     rows = [
         (target_run, *tuple(row)[1:])

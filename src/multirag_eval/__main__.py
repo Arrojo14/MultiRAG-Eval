@@ -47,6 +47,7 @@ from multirag_eval.evaluation.report import (
 )
 from multirag_eval.model_calls import AuthError, Decisions, GeminiEmbeddings, SubQ, VertexRanking
 from multirag_eval.preparation import prepare
+from multirag_eval.retrieval.lance_index import DEFAULT_SEMANTIC_WEIGHT
 from multirag_eval.runner import ArmAborted, Runner
 from multirag_eval.schemas import ARMS
 from multirag_eval.store import Store, connect, mask_secrets
@@ -174,7 +175,7 @@ def _run_run(args: argparse.Namespace, settings: Settings, paths: CorpusPaths) -
     models = _build_models(settings, store, counter, args.arm)
     db = lancedb.connect(settings.data_dir / LANCEDB_DIR)
     runner = Runner(paths, models, db, store, counter, time.sleep)
-    runner.run(args.run, args.arm, args.filings, args.limit)
+    runner.run(args.run, args.arm, args.filings, args.limit, args.semantic_weight)
     return EXIT_OK
 
 
@@ -205,7 +206,7 @@ def _run_judge(args: argparse.Namespace, settings: Settings, paths: CorpusPaths)
 
 
 def _run_report(args: argparse.Namespace, settings: Settings, paths: CorpusPaths) -> int:
-    """Write `data/reports/results_{run}.md` and print each arm's strict accuracy.
+    """Write `data/reports/results_{run}.md`; print each arm's strict accuracy and the weight.
 
     With `--corrected-run` it writes `results_{corrected_run}.md` instead, the corrected-key
     report, and prints the accuracy under both keys.
@@ -223,6 +224,9 @@ def _run_report(args: argparse.Namespace, settings: Settings, paths: CorpusPaths
         output_path = settings.data_dir / REPORTS_DIR / f"results_{args.run}.md"
         write_report(summary, output_path)
         print(format_accuracy_table(summary["quality"]["arms"], ("",)))
+    scope = store.read_run(args.run)
+    if scope is not None:
+        print(f"semantic weight: {scope.semantic_weight}")
     print(f"wrote {output_path}")
     return EXIT_OK
 
@@ -363,6 +367,14 @@ def _split_filings(text: str) -> list[str]:
     return [name.strip() for name in text.split(",") if name.strip()]
 
 
+def _parse_weight(text: str) -> float:
+    """Parse a semantic weight in [0, 1]."""
+    weight = float(text)
+    if not 0 <= weight <= 1:
+        raise argparse.ArgumentTypeError(f"{text} is not in [0, 1]")
+    return weight
+
+
 def _build_parser() -> argparse.ArgumentParser:
     """Build the argument tree of every command."""
     parser = argparse.ArgumentParser(prog="multirag-eval", description="MultiRAG-Eval benchmark.")
@@ -378,6 +390,15 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--arm", required=True, choices=ARMS, help=arm_help)
     run.add_argument("--filings", type=_split_filings, metavar="A,B,C")
     run.add_argument("--limit", type=int, metavar="N")
+    run.add_argument(
+        "--semantic-weight",
+        type=_parse_weight,
+        metavar="W",
+        help=(
+            "vector share of the hybrid fusion, in [0, 1]; BM25 gets the rest "
+            f"(default {DEFAULT_SEMANTIC_WEIGHT} on the run's first call, then the stored weight)"
+        ),
+    )
     judge = commands.add_parser("judge", help="blind judging files (free)")
     judge_steps = judge.add_subparsers(dest="step", required=True)
     for step in ("export", "ingest"):

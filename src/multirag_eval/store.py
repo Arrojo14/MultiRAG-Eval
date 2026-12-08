@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS runs (
   run_id TEXT PRIMARY KEY,           -- 'pilot' or 'full'
   filings_json TEXT NOT NULL,        -- doc_names in manifest order
   question_ids_json TEXT NOT NULL,   -- the run's questions
-  created_at TEXT NOT NULL);
+  created_at TEXT NOT NULL,
+  semantic_weight REAL NOT NULL DEFAULT 0.5);  -- vector share of the hybrid fusion
 CREATE TABLE IF NOT EXISTS embeddings (
   chunk_id TEXT PRIMARY KEY, vector BLOB NOT NULL,   -- float32 little-endian
   created_at TEXT NOT NULL);
@@ -71,6 +72,8 @@ CREATE TABLE IF NOT EXISTS final_verdicts (
   method TEXT NOT NULL CHECK (method IN ('agreed','majority','disputed','error')),
   PRIMARY KEY (run_id, arm, question_id));
 """  # noqa: E501
+# Databases created before the semantic weight lack the column; the published runs used 0.5.
+SEMANTIC_WEIGHT_MIGRATION = "ALTER TABLE runs ADD COLUMN semantic_weight REAL NOT NULL DEFAULT 0.5"
 VECTOR_DTYPE = "<f4"
 SECRET_MASK = "***"
 
@@ -156,15 +159,17 @@ class AnswerRecord:
 
 @dataclass(frozen=True)
 class RunScope:
-    """The filings and questions a run covers.
+    """The filings, questions and hybrid fusion weight a run covers.
 
     Args:
         filings: doc_names in manifest order.
         question_ids: The run's questions in run order.
+        semantic_weight: The vector search's share of the hybrid fusion.
     """
 
     filings: list[str]
     question_ids: list[str]
+    semantic_weight: float
 
 
 def mask_secrets(text: str, secrets: Iterable[str]) -> str:
@@ -184,7 +189,7 @@ def mask_secrets(text: str, secrets: Iterable[str]) -> str:
 
 
 def connect(path: Path) -> sqlite3.Connection:
-    """Open the process's one connection in WAL mode and create the missing tables.
+    """Open the process's one connection in WAL mode, create the missing tables and columns.
 
     Args:
         path: The database file; its directory is created when missing.
@@ -196,6 +201,10 @@ def connect(path: Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path, check_same_thread=False)
     connection.execute("PRAGMA journal_mode=WAL")
     connection.executescript(SCHEMA)
+    columns = {row[1] for row in connection.execute("PRAGMA table_info(runs)")}
+    if "semantic_weight" not in columns:
+        with connection:
+            connection.execute(SEMANTIC_WEIGHT_MIGRATION)
     return connection
 
 
@@ -222,7 +231,7 @@ class Store:
         self._insert_record("INSERT INTO calls", call)
 
     def create_run(self, run_id: str, scope: RunScope) -> None:
-        """Insert the `runs` row that fixes a run's scope.
+        """Insert the `runs` row that fixes a run's scope and fusion weight.
 
         Args:
             run_id: The run name.
@@ -231,11 +240,17 @@ class Store:
         Raises:
             sqlite3.IntegrityError: If the run already exists.
         """
-        row = (run_id, json.dumps(scope.filings), json.dumps(scope.question_ids), _now())
+        row = (
+            run_id,
+            json.dumps(scope.filings),
+            json.dumps(scope.question_ids),
+            _now(),
+            scope.semantic_weight,
+        )
         self.insert_rows("runs", [row])
 
     def read_run(self, run_id: str) -> RunScope | None:
-        """Read a run's stored scope.
+        """Read a run's stored scope and fusion weight.
 
         Args:
             run_id: The run name.
@@ -244,11 +259,12 @@ class Store:
             The scope, or None when the run does not exist yet.
         """
         row = self._connection.execute(
-            "SELECT filings_json, question_ids_json FROM runs WHERE run_id = ?", (run_id,)
+            "SELECT filings_json, question_ids_json, semantic_weight FROM runs WHERE run_id = ?",
+            (run_id,),
         ).fetchone()
         if row is None:
             return None
-        return RunScope(filings=json.loads(row[0]), question_ids=json.loads(row[1]))
+        return RunScope(json.loads(row[0]), json.loads(row[1]), row[2])
 
     def save_embeddings(self, vectors: Mapping[str, Sequence[float]]) -> None:
         """Insert one `embeddings` row per chunk.

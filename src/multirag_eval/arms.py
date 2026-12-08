@@ -46,6 +46,7 @@ class Arms:
         run_id: The run.
         chunks: The run's chunks by chunk_id; LanceDB searches are restricted to their filings.
         index: The LanceDB chunk table.
+        semantic_weight: The run's vector share of the hybrid fusion.
         models: The model requests.
         store: Holds the calls, retrievals and answers.
     """
@@ -55,6 +56,7 @@ class Arms:
         run_id: str,
         chunks: dict[str, Chunk],
         index: ChunkIndex,
+        semantic_weight: float,
         models: Models,
         store: Store,
     ) -> None:
@@ -62,6 +64,7 @@ class Arms:
         self._filings = sorted({chunk.doc_name for chunk in chunks.values()})
         self._chunks = chunks
         self._index = index
+        self._semantic_weight = semantic_weight
         self._models = models
         self._store = store
 
@@ -116,7 +119,9 @@ class Arms:
             self._store,
             self._tag(schemas.HYBRID_VERTEX, schemas.HYBRID_SEARCH, question),
             _LANCEDB,
-            lambda: self._index.search_hybrid(vector, question.question, self._filings),
+            lambda: self._index.search_hybrid(
+                vector, question.question, self._filings, self._semantic_weight
+            ),
         )
         return self._rerank(schemas.HYBRID_VERTEX, question, candidates)
 

@@ -1,6 +1,7 @@
-"""Tests for the key masking of stored errors and the status filter of `has_call` (R18)."""
+"""Tests for the key masking of stored errors, `has_call` (R18) and the runs migration (R26)."""
 
 import sqlite3
+from pathlib import Path
 
 from multirag_eval.schemas import STATUS_ERROR, STATUS_OK
 from multirag_eval.store import (
@@ -8,11 +9,17 @@ from multirag_eval.store import (
     SECRET_MASK,
     AnswerRecord,
     CallRecord,
+    RunScope,
     Store,
+    connect,
     mask_secrets,
 )
 
 KEY = "sk-live-0123456789"
+RUNS_BEFORE_R26 = (
+    "CREATE TABLE runs (run_id TEXT PRIMARY KEY, filings_json TEXT NOT NULL,"
+    " question_ids_json TEXT NOT NULL, created_at TEXT NOT NULL)"
+)
 
 
 def _store() -> Store:
@@ -106,3 +113,18 @@ def test_a_replaced_answer_loses_its_verdicts_and_final_verdict() -> None:
 
     kept = "SELECT question_id FROM verdicts UNION ALL SELECT question_id FROM final_verdicts"
     assert [row["question_id"] for row in store.read(kept)] == ["q2", "q2"]
+
+
+def test_connect_adds_the_semantic_weight_to_an_older_database(tmp_path: Path) -> None:
+    """A run stored before R26 reads 0.5 and connecting again changes nothing."""
+    path = tmp_path / "benchmark.sqlite"
+    with sqlite3.connect(path) as old:
+        old.execute(RUNS_BEFORE_R26)
+        old.execute("INSERT INTO runs VALUES ('full', '[\"A\"]', '[\"q1\"]', 'then')")
+    connect(path).close()
+
+    store = Store(connect(path))
+    store.create_run("swept", RunScope(["A"], ["q1"], 0.85))
+
+    assert store.read_run("full") == RunScope(["A"], ["q1"], 0.5)
+    assert store.read_run("swept") == RunScope(["A"], ["q1"], 0.85)
