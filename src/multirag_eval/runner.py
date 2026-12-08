@@ -23,9 +23,8 @@ MAX_ERROR_SHARE = 0.2
 # SubQ's prefix cache needs time to settle after the warm-up: the 2026-12-07 probe hit 99.9%
 # cached 61 s later and nothing at 0.7 s; SubQ documents no readiness delay.
 CACHE_SETTLE_SECONDS = 120
-# SubQ's default limit for subq-savant-1.4 counts cached tokens and checks each request against
-# an estimate of its tokens on arrival; the per-minute windows reset at the start of each minute
-# and a 429 carries no Retry-After (https://docs.subq.ai/using-the-api/rate-limits/).
+# SubQ's default limit for subq-savant-1.4 is 5M input tokens per minute. In our own runs it
+# counted cached tokens too and a 429 carried no Retry-After.
 SUBQ_INPUT_TOKENS_PER_MINUTE = 5_000_000
 RATE_LIMIT_WINDOW_SECONDS = 60
 PACING_MARGIN_SECONDS = 5

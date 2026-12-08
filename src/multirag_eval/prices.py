@@ -3,7 +3,7 @@
 import math
 
 PRICE_TABLE_DATE = "2026-12-07"
-# SubQ's docs page lists Savant as "Free"; costs use the paid rates of https://subq.ai/pricing.
+# SubQ's docs page lists Savant as "Free"; costs use the paid rates of https://subq.ai.
 SUBQ_INPUT_USD_PER_TOKEN = 0.10e-6
 SUBQ_CACHED_INPUT_USD_PER_TOKEN = 0.01e-6
 SUBQ_OUTPUT_USD_PER_TOKEN = 0.50e-6
