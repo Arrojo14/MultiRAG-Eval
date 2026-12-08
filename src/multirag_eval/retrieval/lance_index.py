@@ -16,7 +16,8 @@ TABLE_NAME = "chunks"
 HYBRID_FETCH = 20
 HYBRID_KEEP = 10
 RRF_K = 60
-DEFAULT_SEMANTIC_WEIGHT = 0.5
+DEFAULT_SEMANTIC_WEIGHT = 0.85
+RRF_RERANKER_WEIGHT = 0.5
 DISTANCE_TYPE = "cosine"
 
 _FTS_COLUMN = "text"
@@ -37,14 +38,14 @@ class ChunkIndex:
         vector: Sequence[float],
         question: str,
         doc_names: Sequence[str],
-        semantic_weight: float = DEFAULT_SEMANTIC_WEIGHT,
+        semantic_weight: float,
     ) -> list[ScoredChunk]:
         """Fuse a cosine vector search and a BM25 search with RRF (k = 60), weighted.
 
-        The default weight runs LanceDB's own `RRFReranker`, the path of the published runs;
-        any other weight fuses the two searches with `fuse_weighted_rrf`. RRF scores tie often,
-        so the fused hits are sorted by `(-score, chunk_id)` before the best `HYBRID_KEEP` are
-        kept.
+        The equal weight `RRF_RERANKER_WEIGHT` runs LanceDB's own `RRFReranker`, the path of
+        the published runs; any other weight fuses the two searches with `fuse_weighted_rrf`.
+        RRF scores tie often, so the fused hits are sorted by `(-score, chunk_id)` before the
+        best `HYBRID_KEEP` are kept.
 
         Args:
             vector: The question's embedding.
@@ -56,7 +57,7 @@ class ChunkIndex:
         Returns:
             The best `HYBRID_KEEP` hits with their fused score.
         """
-        if semantic_weight == DEFAULT_SEMANTIC_WEIGHT:
+        if semantic_weight == RRF_RERANKER_WEIGHT:
             return self._search_rrf_reranker(vector, question, doc_names)
         where = _filter(doc_names)
         vector_ids = self._search_vector(vector, where)

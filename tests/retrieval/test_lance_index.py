@@ -9,6 +9,7 @@ from multirag_eval.retrieval.lance_index import (
     DISTANCE_TYPE,
     HYBRID_FETCH,
     HYBRID_KEEP,
+    RRF_RERANKER_WEIGHT,
     TABLE_NAME,
     ChunkIndex,
     build_chunk_index,
@@ -56,11 +57,11 @@ def query_vector() -> list[float]:
 def test_equal_weights_give_the_rrf_reranker_top_ten(
     db: DBConnection, index: ChunkIndex, query_vector: list[float]
 ) -> None:
-    """At w = 0.5 the Python fusion keeps LanceDB's `RRFReranker` top 10, in order."""
+    """An explicit w = 0.5 runs `RRFReranker`; the Python fusion keeps its top 10, in order."""
     vector_ids, bm25_ids = _search_both(db, query_vector)
 
     fused = fuse_weighted_rrf(vector_ids, bm25_ids, 0.5)[:HYBRID_KEEP]
-    production = index.search_hybrid(query_vector, QUESTION, SEARCHED, 0.5)
+    production = index.search_hybrid(query_vector, QUESTION, SEARCHED, RRF_RERANKER_WEIGHT)
 
     assert len(production) == HYBRID_KEEP
     assert [hit.chunk_id for hit in fused] == [hit.chunk_id for hit in production]
