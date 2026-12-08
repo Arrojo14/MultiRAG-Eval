@@ -1,0 +1,246 @@
+{
+  "created_at": "2026-12-07T18:06:37+00:00",
+  "topics": [
+    {
+      "key": "revolving_credit_agreement_terms",
+      "chunk_instruction": "Does the passage set out contractual terms of a revolving credit or loan agreement among borrowers, lenders and an administrative agent?",
+      "query_instruction": "Does the question ask about the terms of a revolving credit facility or loan agreement?",
+      "source_cluster": 0,
+      "separation": 0.9722208114668627,
+      "yes_share": 0.03
+    },
+    {
+      "key": "exhibits_incorporated_by_reference",
+      "chunk_instruction": "Does the passage list filed exhibits that are incorporated by reference to earlier SEC filings?",
+      "query_instruction": "Does the question ask about exhibits that are incorporated by reference from prior SEC filings?",
+      "source_cluster": 24,
+      "separation": 0.9355597078891833,
+      "yes_share": 0.035
+    },
+    {
+      "key": "wireless_market_competition",
+      "chunk_instruction": "Does the passage discuss competition in the wireless or communications services market?",
+      "query_instruction": "Does the question ask about competition in the wireless or communications services market?",
+      "source_cluster": 1,
+      "separation": 0.8115073751806279,
+      "yes_share": 0.025
+    },
+    {
+      "key": "telecom_reportable_segments",
+      "chunk_instruction": "Does the passage describe or report results for Consumer and Business reportable segments of a telecommunications provider?",
+      "query_instruction": "Does the question ask about the Consumer and Business reportable segments of a telecommunications provider?",
+      "source_cluster": 32,
+      "separation": 0.7034062302484899,
+      "yes_share": 0.025
+    },
+    {
+      "key": "executive_equity_award_agreements",
+      "chunk_instruction": "Does the passage list forms of stock option, restricted stock unit or performance share award agreements for executives?",
+      "query_instruction": "Does the question ask about the forms of equity award agreements granted to executives?",
+      "source_cluster": 24,
+      "separation": 0.668724703676376,
+      "yes_share": 0.05
+    },
+    {
+      "key": "legal_proceedings_categories",
+      "chunk_instruction": "Does the passage describe the types of legal proceedings the company faces and the effects of adverse outcomes?",
+      "query_instruction": "Does the question ask about the types of legal proceedings a company faces and the effects of adverse outcomes?",
+      "source_cluster": 35,
+      "separation": 0.627615498737404,
+      "yes_share": 0.035
+    },
+    {
+      "key": "network_5g_deployment",
+      "chunk_instruction": "Does the passage discuss deployment of 5G or other network technology, including its growth opportunities or risks?",
+      "query_instruction": "Does the question ask about 5G or other network technology deployment and its opportunities or risks?",
+      "source_cluster": 1,
+      "separation": 0.6252084388605594,
+      "yes_share": 0.015
+    },
+    {
+      "key": "raw_material_price_risk",
+      "chunk_instruction": "Does the passage discuss the risk of price changes or shortages in raw materials, energy or other inputs?",
+      "query_instruction": "Does the question ask about the risk of raw material, energy or input price changes or shortages?",
+      "source_cluster": 38,
+      "separation": 0.6074189463744792,
+      "yes_share": 0.045
+    },
+    {
+      "key": "interim_condensed_income_results",
+      "chunk_instruction": "Does the passage present interim quarterly or six-month results such as revenues, costs and expenses, income or earnings per share?",
+      "query_instruction": "Does the question ask about interim quarterly or year-to-date revenues, expenses or earnings?",
+      "source_cluster": 4,
+      "separation": 0.6070210779028196,
+      "yes_share": 0.075
+    },
+    {
+      "key": "incentive_and_stock_purchase_plans",
+      "chunk_instruction": "Does the passage refer to equity incentive compensation plans or employee stock purchase plans filed as exhibits?",
+      "query_instruction": "Does the question ask about equity incentive compensation plans or employee stock purchase plans?",
+      "source_cluster": 24,
+      "separation": 0.5817671796291717,
+      "yes_share": 0.055
+    },
+    {
+      "key": "content_assets_liabilities",
+      "chunk_instruction": "Does the passage report content assets, content liabilities, content amortization or content payments?",
+      "query_instruction": "Does the question ask about content assets, content liabilities, content amortization or content spending?",
+      "source_cluster": 2,
+      "separation": 0.5615970100312883,
+      "yes_share": 0.225
+    },
+    {
+      "key": "pension_annuity_payment_forms",
+      "chunk_instruction": "Does the passage describe annuity forms of pension payment, such as monthly annuities, survivor options or inflation-protected benefits?",
+      "query_instruction": "Does the question ask about the annuity payment forms available under a pension plan?",
+      "source_cluster": 5,
+      "separation": 0.5598788484626609,
+      "yes_share": 0.025
+    },
+    {
+      "key": "creative_and_experience_software",
+      "chunk_instruction": "Does the passage describe software segments for creative, document or customer experience management products or their revenue?",
+      "query_instruction": "Does the question ask about creative, document or customer experience software segments or their revenue?",
+      "source_cluster": 3,
+      "separation": 0.5420880421187547,
+      "yes_share": 0.015
+    },
+    {
+      "key": "acquisition_integration_costs",
+      "chunk_instruction": "Does the passage describe costs or results tied to a large technology acquisition, such as transaction costs or fair value step-ups?",
+      "query_instruction": "Does the question ask about costs or financial effects of integrating a large technology acquisition, such as transaction costs or fair value step-ups?",
+      "source_cluster": 30,
+      "separation": 0.449323710834134,
+      "yes_share": 0.02
+    },
+    {
+      "key": "pension_eligibility_service",
+      "chunk_instruction": "Does the passage define how pension plan participation, eligibility or credited service is determined?",
+      "query_instruction": "Does the question ask about pension plan eligibility, participation or credited service rules?",
+      "source_cluster": 5,
+      "separation": 0.44624155594232223,
+      "yes_share": 0.025
+    },
+    {
+      "key": "debt_interest_rate_swaps",
+      "chunk_instruction": "Does the passage discuss long-term debt interest rates, maturities or interest rate swaps used to convert fixed-rate debt to floating rate?",
+      "query_instruction": "Does the question ask about long-term debt interest rates, maturities or related interest rate swaps?",
+      "source_cluster": 20,
+      "separation": 0.43797297087977194,
+      "yes_share": 0.07
+    },
+    {
+      "key": "participant_deferral_elections",
+      "chunk_instruction": "Does the passage describe participant elections to defer compensation or to choose the form of payment of deferred amounts?",
+      "query_instruction": "Does the question ask about participant elections to defer compensation or choose a payment form?",
+      "source_cluster": 17,
+      "separation": 0.4237872686742631,
+      "yes_share": 0.035
+    },
+    {
+      "key": "loan_reference_rate_sofr_benchmark",
+      "chunk_instruction": "Does the passage address how interest on loans is set by reference rates such as Term SOFR, EURIBOR or a base rate, or how a benchmark rate is replaced?",
+      "query_instruction": "Does the question ask about reference interest rates such as SOFR or EURIBOR on borrowings, or replacement of a benchmark rate?",
+      "source_cluster": 0,
+      "separation": 0.41788208193453674,
+      "yes_share": 0.015
+    },
+    {
+      "key": "operational_vs_currency_sales_growth",
+      "chunk_instruction": "Does the passage split the percent change in sales into operational growth and the effect of currency translation?",
+      "query_instruction": "Does the question ask about how much of the sales growth came from operations versus foreign currency effects?",
+      "source_cluster": 21,
+      "separation": 0.41553447347086403,
+      "yes_share": 0.03
+    },
+    {
+      "key": "revenue_disaggregated_by_source",
+      "chunk_instruction": "Does the passage disaggregate revenue by source, such as transaction-based, subscription and services, hardware or bitcoin revenue?",
+      "query_instruction": "Does the question ask about revenue broken down by source or revenue stream?",
+      "source_cluster": 27,
+      "separation": 0.4118666293875184,
+      "yes_share": 0.025
+    },
+    {
+      "key": "significant_litigation_special_items",
+      "chunk_instruction": "Does the passage quantify costs of significant litigation as a special item affecting operating income or earnings?",
+      "query_instruction": "Does the question ask about significant litigation costs treated as special items in reported results?",
+      "source_cluster": 6,
+      "separation": 0.3981862278570298,
+      "yes_share": 0.015
+    },
+    {
+      "key": "executive_employment_agreement",
+      "chunk_instruction": "Does the passage set out the terms of an executive's employment or letter agreement?",
+      "query_instruction": "Does the question ask about the terms of an executive employment or letter agreement?",
+      "source_cluster": 28,
+      "separation": 0.38050570138091605,
+      "yes_share": 0.02
+    },
+    {
+      "key": "award_retirement_treatment",
+      "chunk_instruction": "Does the passage state how equity awards are treated when the holder retires or has a termination of service?",
+      "query_instruction": "Does the question ask about how equity awards are treated on retirement or termination of service?",
+      "source_cluster": 37,
+      "separation": 0.3555408817723844,
+      "yes_share": 0.015
+    },
+    {
+      "key": "derivatives_and_hedge_accounting",
+      "chunk_instruction": "Does the passage report derivative instruments designated as fair value, cash flow or net investment hedges, or their notional amounts and gains or losses?",
+      "query_instruction": "Does the question ask about derivative instruments and hedge accounting?",
+      "source_cluster": 20,
+      "separation": 0.3505289290313836,
+      "yes_share": 0.03
+    }
+  ],
+  "entities": {
+    "company": {
+      "chunk_instruction": "Which company is this passage about?",
+      "query_instruction": "Which company does the question ask about?",
+      "options": {
+        "3m": "3M",
+        "adobe": "Adobe",
+        "amazon": "Amazon",
+        "amcor": "Amcor",
+        "amd": "AMD",
+        "american_express": "American Express",
+        "best_buy": "Best Buy",
+        "block": "Block",
+        "boeing": "Boeing",
+        "corning": "Corning",
+        "costco": "Costco",
+        "foot_locker": "Foot Locker",
+        "general_mills": "General Mills",
+        "johnson_johnson": "Johnson & Johnson",
+        "mgm_resorts": "MGM Resorts",
+        "microsoft": "Microsoft",
+        "netflix": "Netflix",
+        "pepsico": "PepsiCo",
+        "pfizer": "Pfizer",
+        "ulta_beauty": "Ulta Beauty",
+        "verizon": "Verizon",
+        "not_specified": "No specific company is identified."
+      }
+    },
+    "fiscal_year": {
+      "chunk_instruction": "Which fiscal year does this passage mainly report on? If it covers several years, pick the most recent one.",
+      "query_instruction": "Which fiscal year does the question ask about? If it covers several years, pick the most recent one.",
+      "options": {
+        "fy2013": "Fiscal year 2013",
+        "fy2014": "Fiscal year 2014",
+        "fy2015": "Fiscal year 2015",
+        "fy2016": "Fiscal year 2016",
+        "fy2017": "Fiscal year 2017",
+        "fy2018": "Fiscal year 2018",
+        "fy2019": "Fiscal year 2019",
+        "fy2020": "Fiscal year 2020",
+        "fy2021": "Fiscal year 2021",
+        "fy2022": "Fiscal year 2022",
+        "fy2023": "Fiscal year 2023",
+        "fy2024": "Fiscal year 2024",
+        "not_specified": "No specific fiscal year is identified."
+      }
+    }
+  }
+}

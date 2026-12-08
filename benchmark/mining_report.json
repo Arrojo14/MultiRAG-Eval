@@ -1,0 +1,1294 @@
+{
+  "clusters_formed": 40,
+  "clusters_skipped": 0,
+  "clusters_used": 40,
+  "writers": 4,
+  "candidates": 160,
+  "dropped_all_no": 84,
+  "dropped_all_yes": 0,
+  "dropped_low_separation": 37,
+  "dropped_duplicate": 5,
+  "kept": 24,
+  "per_candidate": [
+    {
+      "key": "revolving_credit_agreement_terms",
+      "cluster": 0,
+      "separation": 0.9722208114668627,
+      "yes_share": 0.03,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "loan_reference_rate_sofr_benchmark",
+      "cluster": 0,
+      "separation": 0.41788208193453674,
+      "yes_share": 0.015,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "loan_borrowing_prepayment_procedure",
+      "cluster": 0,
+      "separation": 0.7617943470779803,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "duplicate"
+    },
+    {
+      "key": "lender_cost_indemnification",
+      "cluster": 0,
+      "separation": 0.011259690699521582,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "wireless_market_competition",
+      "cluster": 1,
+      "separation": 0.8115073751806279,
+      "yes_share": 0.025,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "telecom_regulatory_risk",
+      "cluster": 1,
+      "separation": 0.4512716906677918,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "network_5g_deployment",
+      "cluster": 1,
+      "separation": 0.6252084388605594,
+      "yes_share": 0.015,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "adverse_factor_risk_disclosure",
+      "cluster": 1,
+      "separation": 0.5297722445360694,
+      "yes_share": 0.2,
+      "kept": false,
+      "drop_reason": "duplicate"
+    },
+    {
+      "key": "streaming_membership_metrics",
+      "cluster": 2,
+      "separation": 0.3447063108849437,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "content_assets_liabilities",
+      "cluster": 2,
+      "separation": 0.5615970100312883,
+      "yes_share": 0.225,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "free_cash_flow_reconciliation",
+      "cluster": 2,
+      "separation": 0.23349496548351492,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "multi_year_selected_financial_data",
+      "cluster": 2,
+      "separation": 0.10339786623446871,
+      "yes_share": 0.09,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "software_subscription_rev_recognition",
+      "cluster": 3,
+      "separation": 0.3961284960439535,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "annualized_recurring_revenue_growth",
+      "cluster": 3,
+      "separation": 0.11603977943267921,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "creative_and_experience_software",
+      "cluster": 3,
+      "separation": 0.5420880421187547,
+      "yes_share": 0.015,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "fx_exchange_rate_exposure",
+      "cluster": 3,
+      "separation": -0.15792597263957964,
+      "yes_share": 0.075,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "interim_condensed_income_results",
+      "cluster": 4,
+      "separation": 0.6070210779028196,
+      "yes_share": 0.075,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "drug_vaccine_product_revenue",
+      "cluster": 4,
+      "separation": 0.04499101621696708,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "covid_product_sales_decline",
+      "cluster": 4,
+      "separation": 0.2753478169586487,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "segment_geographic_revenue_amounts",
+      "cluster": 4,
+      "separation": 0.21422820073089482,
+      "yes_share": 0.12,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "pension_annuity_payment_forms",
+      "cluster": 5,
+      "separation": 0.5598788484626609,
+      "yes_share": 0.025,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "pension_survivor_spouse_benefit",
+      "cluster": 5,
+      "separation": 0.43587259126002786,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "duplicate"
+    },
+    {
+      "key": "pension_eligibility_service",
+      "cluster": 5,
+      "separation": 0.44624155594232223,
+      "yes_share": 0.025,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "pension_plan_defined_terms",
+      "cluster": 5,
+      "separation": 0.5174925926951054,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "duplicate"
+    },
+    {
+      "key": "pfas_litigation_liability",
+      "cluster": 6,
+      "separation": 0.4325119872585588,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "significant_litigation_special_items",
+      "cluster": 6,
+      "separation": 0.3981862278570298,
+      "yes_share": 0.015,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "corporate_unallocated_items",
+      "cluster": 6,
+      "separation": 0.07570963676060288,
+      "yes_share": 0.065,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "product_line_market_exit",
+      "cluster": 6,
+      "separation": 0.02177424905580988,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "balance_sheet_assets_liabilities",
+      "cluster": 7,
+      "separation": 0.10881857817292583,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "equity_changes_dividends_declared",
+      "cluster": 7,
+      "separation": 0.004464346694631631,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "other_comprehensive_income_items",
+      "cluster": 7,
+      "separation": 0.21092479005957665,
+      "yes_share": 0.085,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "wireless_spectrum_licenses",
+      "cluster": 7,
+      "separation": 0.1970669340449757,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "international_operations_risk",
+      "cluster": 8,
+      "separation": 0.033467599630579895,
+      "yes_share": 0.045,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "operating_results_fluctuation_risk",
+      "cluster": 8,
+      "separation": 0.31382798405789436,
+      "yes_share": 0.385,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "expansion_growth_strain_risk",
+      "cluster": 8,
+      "separation": 0.2929813323188482,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "tax_liability_collection_risk",
+      "cluster": 8,
+      "separation": 0.17473910848622468,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "store_openings_closings",
+      "cluster": 9,
+      "separation": 0.0005387856545639967,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "revenue_mix_by_product_category",
+      "cluster": 9,
+      "separation": 0.037821818793717245,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "domestic_international_segments",
+      "cluster": 9,
+      "separation": 0.3789948254416359,
+      "yes_share": 0.03,
+      "kept": false,
+      "drop_reason": "duplicate"
+    },
+    {
+      "key": "merchandise_inventories",
+      "cluster": 9,
+      "separation": -0.028922759929615627,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "translated_earnings_contract_hedges",
+      "cluster": 10,
+      "separation": 0.2727587320937266,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "optical_display_segment_sales",
+      "cluster": 10,
+      "separation": 0.12368015247440226,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "customer_deposits_accrued_liabilities",
+      "cluster": 10,
+      "separation": 0.00365177918920883,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "net_sales_gross_margin_net_income",
+      "cluster": 10,
+      "separation": 0.03488647393654052,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "card_member_loan_credit_quality",
+      "cluster": 11,
+      "separation": 0.0658449374302762,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "card_network_volumes_spending",
+      "cluster": 11,
+      "separation": 0.3124357269844482,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "bank_regulatory_capital_ratios",
+      "cluster": 11,
+      "separation": 0.19834543874928207,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "consumer_credit_default_risk",
+      "cluster": 11,
+      "separation": 0.10098400835109331,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "fas_cas_pension_cost_adjustment",
+      "cluster": 12,
+      "separation": 0.14518092172209013,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "aircraft_program_inventory",
+      "cluster": 12,
+      "separation": 0.3009974425797737,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "aircraft_deliveries_defense_programs",
+      "cluster": 12,
+      "separation": 0.13942174587270104,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "segment_assets_capex_depreciation",
+      "cluster": 12,
+      "separation": -0.0016061170660309904,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "oci_translation_actuarial_components",
+      "cluster": 13,
+      "separation": 0.0027689159255336222,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "redeemable_noncontrolling_earnings",
+      "cluster": 13,
+      "separation": -0.04260272408180706,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "foreign_cash_repatriation_tax",
+      "cluster": 13,
+      "separation": 0.00966972563214984,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "five_year_selected_financial_data",
+      "cluster": 13,
+      "separation": 0.010478185723796229,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "unrecognized_tax_benefits_rollforward",
+      "cluster": 14,
+      "separation": 0.00752158893705702,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "accounting_principle_change_impact",
+      "cluster": 14,
+      "separation": 0.19244771686379875,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "pension_plan_asset_allocation",
+      "cluster": 14,
+      "separation": 0.008232623032200046,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "discontinued_ops_net_income",
+      "cluster": 14,
+      "separation": 0.24154517491911023,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "cloud_productivity_segment_revenue",
+      "cluster": 15,
+      "separation": 0.10652241633034587,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "software_license_cloud_metrics",
+      "cluster": 15,
+      "separation": 0.010774730547802966,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "long_lived_assets_by_country",
+      "cluster": 15,
+      "separation": -0.0032771866120554598,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "rd_expense_composition",
+      "cluster": 15,
+      "separation": -0.0045470213127296495,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "russia_business_disposal_gain",
+      "cluster": 16,
+      "separation": 0.07101572699945273,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "highly_inflationary_accounting",
+      "cluster": 16,
+      "separation": 0.31044866109044733,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "oci_cash_flow_hedges_pension",
+      "cluster": 16,
+      "separation": 0.22371639426874979,
+      "yes_share": 0.035,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "quarter_and_ytd_operating_results",
+      "cluster": 16,
+      "separation": 0.018259777310102532,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "deferred_comp_payout_timing",
+      "cluster": 17,
+      "separation": 0.189997512933953,
+      "yes_share": 0.035,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "supplemental_retirement_account_credits",
+      "cluster": 17,
+      "separation": 0.11937548242082055,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "participant_deferral_elections",
+      "cluster": 17,
+      "separation": 0.4237872686742631,
+      "yes_share": 0.035,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "pre_and_post_2010_deferrals",
+      "cluster": 17,
+      "separation": 0.17773119165691076,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "payment_network_processor_dependence",
+      "cluster": 18,
+      "separation": 0.3618473334459823,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "cyberattack_system_outage_risk",
+      "cluster": 18,
+      "separation": 0.006660528123125953,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "chargeback_transaction_losses",
+      "cluster": 18,
+      "separation": 0.2503026266467743,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "bitcoin_holding_custody_risk",
+      "cluster": 18,
+      "separation": 0.07821739780527141,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "adjusted_ebitdar_reconciliation",
+      "cluster": 19,
+      "separation": 0.2661738220763868,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "casino_resort_properties",
+      "cluster": 19,
+      "separation": 0.18545091314569626,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "acquisition_pro_forma_results",
+      "cluster": 19,
+      "separation": 0.07206573186568921,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "casino_cash_debt_credit_facility",
+      "cluster": 19,
+      "separation": 0.1998350236522817,
+      "yes_share": 0.065,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "fair_value_hierarchy_of_fin_instruments",
+      "cluster": 20,
+      "separation": -0.07591332976757599,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "loan_fair_value_valuation_technique",
+      "cluster": 20,
+      "separation": 0.0746854846392346,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "derivatives_and_hedge_accounting",
+      "cluster": 20,
+      "separation": 0.3505289290313836,
+      "yes_share": 0.03,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "debt_interest_rate_swaps",
+      "cluster": 20,
+      "separation": 0.43797297087977194,
+      "yes_share": 0.07,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "sales_by_segment_and_franchise",
+      "cluster": 21,
+      "separation": 0.16871976011977535,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "operational_vs_currency_sales_growth",
+      "cluster": 21,
+      "separation": 0.41553447347086403,
+      "yes_share": 0.03,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "gaap_to_non_gaap_earnings_adjustments",
+      "cluster": 21,
+      "separation": 0.1357251250922114,
+      "yes_share": 0.03,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "expenses_as_percent_of_sales",
+      "cluster": 21,
+      "separation": 0.2015664171468012,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "operating_investing_cash_flows",
+      "cluster": 22,
+      "separation": 0.07867198115144283,
+      "yes_share": 0.055,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "statement_of_operations_and_eps",
+      "cluster": 22,
+      "separation": -0.04473306407553499,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "fx_rate_effect_on_results",
+      "cluster": 22,
+      "separation": -0.0008213136031325549,
+      "yes_share": 0.055,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "preferred_common_stock_repurchases",
+      "cluster": 22,
+      "separation": 0.1585048129411842,
+      "yes_share": 0.075,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "income_tax_expense_and_effective_rate",
+      "cluster": 23,
+      "separation": -0.0033115692845370227,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "adjusted_ebit_reconciliation",
+      "cluster": 23,
+      "separation": -0.2050109858775942,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "bonds_and_term_debt_carrying_value",
+      "cluster": 23,
+      "separation": 0.009513087726872121,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "pension_benefit_obligation_changes",
+      "cluster": 23,
+      "separation": -0.003900802916592644,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "exhibits_incorporated_by_reference",
+      "cluster": 24,
+      "separation": 0.9355597078891833,
+      "yes_share": 0.035,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "executive_equity_award_agreements",
+      "cluster": 24,
+      "separation": 0.668724703676376,
+      "yes_share": 0.05,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "incentive_and_stock_purchase_plans",
+      "cluster": 24,
+      "separation": 0.5817671796291717,
+      "yes_share": 0.055,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "charter_bylaws_debt_instruments",
+      "cluster": 24,
+      "separation": 0.08380253801670437,
+      "yes_share": 0.05,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "ip_infringement_claim_risk",
+      "cluster": 25,
+      "separation": -0.11862015499666742,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "international_operations_risk_25",
+      "cluster": 25,
+      "separation": -0.12026582775286285,
+      "yes_share": 0.08,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "consumer_reputation_risk",
+      "cluster": 25,
+      "separation": 0.030786738691980425,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "streaming_membership_growth_strategy",
+      "cluster": 25,
+      "separation": 0.013488185247877822,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "product_liability_personal_injury",
+      "cluster": 26,
+      "separation": 0.04983459924679018,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "litigation_loss_accruals",
+      "cluster": 26,
+      "separation": -0.010468284298552372,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "mass_tort_multidistrict_litigation",
+      "cluster": 26,
+      "separation": 0.06430743313039808,
+      "yes_share": 0.015,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "subsidiary_bankruptcy_for_claims",
+      "cluster": 26,
+      "separation": 0.20293440579838617,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "convertible_senior_notes",
+      "cluster": 27,
+      "separation": 0.06322519811384386,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "stock_option_activity",
+      "cluster": 27,
+      "separation": 0.04292011576803978,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "revenue_disaggregated_by_source",
+      "cluster": 27,
+      "separation": 0.4118666293875184,
+      "yes_share": 0.025,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "stockholders_equity_changes",
+      "cluster": 27,
+      "separation": 0.13539473021395107,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "ceo_succession_and_appointment",
+      "cluster": 28,
+      "separation": 0.3952356142795195,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "executive_employment_agreement",
+      "cluster": 28,
+      "separation": 0.38050570138091605,
+      "yes_share": 0.02,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "change_in_control_definition",
+      "cluster": 28,
+      "separation": -0.0320441922781345,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "shareholder_vote_results",
+      "cluster": 28,
+      "separation": 0.1900070194432782,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "director_liability_indemnification",
+      "cluster": 29,
+      "separation": 0.18632036629088655,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "dissolution_and_winding_up_rules",
+      "cluster": 29,
+      "separation": -0.0060006867386410145,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "interested_party_transactions",
+      "cluster": 29,
+      "separation": 0.1732094799725554,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "shareholder_written_consent_rights",
+      "cluster": 29,
+      "separation": 0.1393874317211468,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "acquisition_intangible_amortization",
+      "cluster": 30,
+      "separation": 0.04762828618192795,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "semiconductor_segment_results",
+      "cluster": 30,
+      "separation": 0.1843777891465173,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "processor_demand_revenue_drivers",
+      "cluster": 30,
+      "separation": 0.012922667630132091,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "acquisition_integration_costs",
+      "cluster": 30,
+      "separation": 0.449323710834134,
+      "yes_share": 0.02,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "drug_product_revenue",
+      "cluster": 31,
+      "separation": 0.17501994424656783,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "covid_vaccine_regulatory_risk",
+      "cluster": 31,
+      "separation": 0.14479135140128122,
+      "yes_share": 0.02,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "biopharma_operating_segments",
+      "cluster": 31,
+      "separation": 0.1304008142235667,
+      "yes_share": 0.035,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "pharma_competition_bd_risk",
+      "cluster": 31,
+      "separation": 0.14861882526348727,
+      "yes_share": 0.03,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "wireless_service_equipment_rev",
+      "cluster": 32,
+      "separation": 0.15128059758266227,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "telecom_reportable_segments",
+      "cluster": 32,
+      "separation": 0.7034062302484899,
+      "yes_share": 0.025,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "telecom_cost_of_services",
+      "cluster": 32,
+      "separation": -0.03352723039292417,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "telecom_services_description",
+      "cluster": 32,
+      "separation": 0.23770142064948732,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "items_affecting_comparability",
+      "cluster": 33,
+      "separation": 0.07776767952747947,
+      "yes_share": 0.07,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "juice_divestiture_gain",
+      "cluster": 33,
+      "separation": 0.1378042706532248,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "commodity_derivatives_unallocated",
+      "cluster": 33,
+      "separation": 0.01609868776768944,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "food_beverage_division_results",
+      "cluster": 33,
+      "separation": 0.09471661939598122,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "supplemental_pension_formula",
+      "cluster": 34,
+      "separation": 0.27966531561030683,
+      "yes_share": 0.03,
+      "kept": false,
+      "drop_reason": "not_reached"
+    },
+    {
+      "key": "pension_change_in_control_vesting",
+      "cluster": 34,
+      "separation": 0.0227950071792306,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "early_retirement_disability_benefit",
+      "cluster": 34,
+      "separation": 0.2585644574366981,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "pension_compensation_definition",
+      "cluster": 34,
+      "separation": 0.008533420542827463,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "drug_patent_infringement_suits",
+      "cluster": 35,
+      "separation": 0.3108685765198372,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "drug_purchaser_class_actions",
+      "cluster": 35,
+      "separation": 0.2037708187203713,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "legal_proceedings_categories",
+      "cluster": 35,
+      "separation": 0.627615498737404,
+      "yes_share": 0.035,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "patent_office_proceedings",
+      "cluster": 35,
+      "separation": 0.21715652511046304,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "beauty_category_sales_mix",
+      "cluster": 36,
+      "separation": 0.04150138497308528,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "beauty_retail_operating_results",
+      "cluster": 36,
+      "separation": 0.17231708482480768,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "loyalty_program_members",
+      "cluster": 36,
+      "separation": 0.23505035500188579,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "beauty_consumer_strategy",
+      "cluster": 36,
+      "separation": 0.4690393196400728,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "performance_rsu_vesting",
+      "cluster": 37,
+      "separation": 0.18968412132116125,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "award_retirement_treatment",
+      "cluster": 37,
+      "separation": 0.3555408817723844,
+      "yes_share": 0.015,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "award_change_in_control_cause",
+      "cluster": 37,
+      "separation": 0.18987302260973202,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "stock_option_term_expiry",
+      "cluster": 37,
+      "separation": 0.08592463211390299,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "forward_looking_safe_harbor",
+      "cluster": 38,
+      "separation": 0.030062783059538474,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    },
+    {
+      "key": "raw_material_price_risk",
+      "cluster": 38,
+      "separation": 0.6074189463744792,
+      "yes_share": 0.045,
+      "kept": true,
+      "drop_reason": null
+    },
+    {
+      "key": "senior_notes_guarantors",
+      "cluster": 38,
+      "separation": 0.007447879933809524,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "packaging_business_description",
+      "cluster": 38,
+      "separation": -0.07252883093398649,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "warehouse_openings_comp_sales",
+      "cluster": 39,
+      "separation": 0.18541567069325277,
+      "yes_share": 0.005,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "merchandise_category_net_sales",
+      "cluster": 39,
+      "separation": -0.007220627570274193,
+      "yes_share": 0.0,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "special_cash_dividend",
+      "cluster": 39,
+      "separation": -0.00653593293526035,
+      "yes_share": 0.01,
+      "kept": false,
+      "drop_reason": "all_no"
+    },
+    {
+      "key": "senior_notes_debt_schedule",
+      "cluster": 39,
+      "separation": 0.14965673648172223,
+      "yes_share": 0.025,
+      "kept": false,
+      "drop_reason": "low_separation"
+    }
+  ]
+}

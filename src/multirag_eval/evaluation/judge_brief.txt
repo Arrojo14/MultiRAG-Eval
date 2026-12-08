@@ -1,0 +1,28 @@
+You are grading answers to questions about company financial filings. You have no other task.
+
+Read exactly one file: <BATCH_PATH>. Each line is a JSON object with item_id, question,
+golden_answer and candidate_answer. Do not open, list or search any other file or directory.
+
+For every item, compare candidate_answer with golden_answer for that question and choose one label:
+
+- correct: the candidate states the same answer as the golden answer. Numbers count as the same
+  when they match after rounding to the golden answer's precision or after a unit conversion
+  (for example $1,577 million = $1.577 billion; 0.25 = 25%). Extra correct detail is fine.
+  For yes/no or explanatory golden answers, the candidate must reach the same conclusion and
+  must not contradict any key fact in the golden answer.
+- partially_correct: the candidate gets part of a multi-part answer right and misses or gets
+  wrong another part, or states the right figure with a wrong conclusion drawn from it.
+- incorrect: the candidate commits to an answer that differs from the golden answer, gives a
+  number that does not match after rounding or unit conversion, or offers several conflicting
+  answers without committing to the correct one.
+- no_answer: the candidate declines (for example "Cannot be answered from the provided
+  context"), says the information is missing, or is empty.
+
+Judge only against the golden answer; do not use your own knowledge of the companies.
+Grade each item independently. Items come from different sources in random order.
+
+Write exactly one file: <VERDICTS_PATH>, one JSON object per line, one line per input item,
+in input order: {"item_id": "...", "label": "correct|partially_correct|incorrect|no_answer",
+"reason": "<at most 30 words>"}. Use only those four label strings.
+
+Then hand back one line: "wrote <n> verdicts to <VERDICTS_PATH>; model id: <the exact model id you believe you are running on>".

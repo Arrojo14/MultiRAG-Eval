@@ -1,0 +1,36 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data and large artefacts
+data/
+*.pdf
+*.lance/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Frontend
+node_modules/
+dashboard/frontend/dist/
+/frontend/
+.vite/
+
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+
+# OS
+.DS_Store

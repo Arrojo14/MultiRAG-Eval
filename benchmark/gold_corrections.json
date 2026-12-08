@@ -1,0 +1,98 @@
+[
+  {
+    "question_id": "financebench_id_00005",
+    "decision": "corrected",
+    "original_answer": "Yes. Corning had a positive working capital amount of $831 million by FY 2022 close. This answer considers only operating current assets and current liabilities that were clearly shown in the balance sheet.",
+    "corrected_answer": "Yes. Working capital was positive at FY2022 close: either $2,278 million (total current assets $7,453M - total current liabilities $5,175M) or $831 million on an operating basis (receivables $1,721M + inventories $2,904M + other current assets $1,157M - accounts payable $1,804M - other accrued liabilities $3,147M).",
+    "evidence": {
+      "doc_name": "CORNING_2022_10K",
+      "pdf_page": 60,
+      "quote": "Total current assets|<br>**7,453**|7,659| ... Total current liabilities|<br>**5,175**|4,806|"
+    },
+    "reason": "The 'Yes' is right, but the gold accepts only the non-standard operating definition ($831M); the standard definition (total current assets minus total current liabilities = $2,278M) is at least as valid."
+  },
+  {
+    "question_id": "financebench_id_00283",
+    "decision": "corrected",
+    "original_answer": "77.78",
+    "corrected_answer": "About $70 million (the remaining ~10% of the ~$700 million expected Upjohn separation costs).",
+    "evidence": {
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "pdf_page": 41,
+      "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn, of which approximately 90% has been incurred since inception and through the second quarter of 2023."
+    },
+    "reason": "Arithmetic error: 10% of $700M is $70M; the gold's 700/9 = 77.78 is not the 10% remainder."
+  },
+  {
+    "question_id": "financebench_id_00585",
+    "decision": "corrected",
+    "original_answer": "Effective tax rate in FY2022 was 0.62%, compared to  -14.76% in FY2021.",
+    "corrected_answer": "FY2022 effective tax rate was about -0.6% (income tax expense of $31M on a pre-tax loss of $5,022M), compared with about 14.8% in FY2021 (income tax benefit of $743M on a pre-tax loss of $5,033M), a drop of roughly 15 percentage points.",
+    "evidence": {
+      "doc_name": "BOEING_2022_10K",
+      "pdf_page": 55,
+      "quote": "Loss before income taxes**|**(5,022)**|(5,033)|(14,476)|\n|Income tax (expense)/benefit|**(31)**|743|2,535|"
+    },
+    "reason": "Signs are reversed: ETR = tax expense / pre-tax income, so a $31M expense on a loss gives -0.6% and a $743M benefit on a loss gives +14.8%."
+  },
+  {
+    "question_id": "financebench_id_00799",
+    "decision": "keep_original",
+    "original_answer": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+    "corrected_answer": null,
+    "evidence": {
+      "doc_name": "AMCOR_2023_10K",
+      "pdf_page": 52,
+      "quote": "Raw materials and supplies|992|1,114|\n|Work in process and finished goods|1,221|1,325| ... Total current assets|5,308|5,853| ... Total current liabilities|4,476|5,103|"
+    },
+    "reason": "(5,308-2,213)/4,476 = 0.69 vs (5,853-2,439)/5,103 = 0.67 is correct; a stricter (cash+receivables) quick ratio also improves (0.53 to 0.57), so the conclusion holds."
+  },
+  {
+    "question_id": "financebench_id_00807",
+    "decision": "keep_original",
+    "original_answer": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",
+    "corrected_answer": null,
+    "evidence": {
+      "doc_name": "3M_2023Q2_10Q",
+      "pdf_page": 5,
+      "quote": "Total inventories|**5,280**|5,372| ... Total current assets|**15,754**|14,688| ... Total current liabilities|**10,936**|9,523|"
+    },
+    "reason": "(15,754-5,280)/10,936 = 0.96 is correct; a stricter quick ratio (cash+securities+receivables) is 0.85, also below 1x, so 'No' is defensible."
+  },
+  {
+    "question_id": "financebench_id_01328",
+    "decision": "corrected",
+    "original_answer": "Pepsico's restructuring costs in FY2022 amounted to $411 million .",
+    "corrected_answer": "Either 0 (the income statement has no separate restructuring line; the 2019 Productivity Plan charges are embedded in cost of sales $33M, SG&A $347M and other pension expense $31M) or $411 million (total restructuring and impairment charges disclosed in Note 3).",
+    "evidence": {
+      "doc_name": "PEPSICO_2022_10K",
+      "pdf_page": 78,
+      "quote": "A summary of our 2019 Productivity Plan charge|s is as follows:|**2022**||2021||2020|\n|Cost of sales|**$**|**33**|"
+    },
+    "reason": "The question asks for costs 'directly outlined' in the income statement, else 0; the $411M comes from Note 3 and is spread across other income-statement lines, so both 0 and $411M are valid readings."
+  },
+  {
+    "question_id": "financebench_id_01911",
+    "decision": "keep_original",
+    "original_answer": "As adjusted EBIT is negative, coverage ratio is zero",
+    "corrected_answer": null,
+    "evidence": {
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "pdf_page": 14,
+      "quote": "**Gain on REIT transactions, net**|**—**|**—**|**(2,277,747)**|**—**|"
+    },
+    "reason": "Removing FY2022 non-recurring gains (REIT transactions -$2,277.7M, property transactions -$1,037.0M) from operating income of $1,439.4M gives negative adjusted EBIT (about -$1.9B), so stating there is no coverage is defensible."
+  },
+  {
+    "question_id": "financebench_id_02419",
+    "decision": "corrected",
+    "original_answer": "Yes, it's spinning off Upjohn.",
+    "corrected_answer": "No. The Upjohn separation is already done; Pfizer now has only two operating segments (Biopharma and Business Innovation) and is only incurring the remaining Upjohn separation costs (~90% of ~$700M already incurred). The only divestiture announced is the small early-stage rare disease gene therapy portfolio sold to Alexion.",
+    "evidence": {
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "pdf_page": 41,
+      "quote": "We manage our commercial operations through a global structure consisting of two operating segments: Biopharma and Business Innovation."
+    },
+    "reason": "Premise not supported: Upjohn is no longer a Pfizer segment, and the filing describes only residual separation costs, not an ongoing spin-off of a large segment."
+  }
+]
