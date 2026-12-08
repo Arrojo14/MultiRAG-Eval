@@ -32,8 +32,6 @@ The corrected key fixes 5 questionable FinanceBench gold answers, chosen because
 them, so the correction can only raise scores. The differences between the three arms are within
 noise at n = 95.
 
-The published hybrid runs used semantic weight 0.5 (equal-weight reciprocal rank fusion).
-
 The 4M context window costs about $0.028 per question after a $0.28 warm-up, against about
 $0.0015 for the hybrid arms; its median latency is about 18 s against about 5 s.
 
@@ -107,8 +105,6 @@ The first `run` of a name fixes its scope (`--filings`, `--limit`); later calls 
 omit both and read the stored scope. Hybrid RAG + Vertex reranker costs about $0.0015 per question
 (SubQ and Vertex ranking) and Hybrid RAG + Decisions reranker about $0.0012, a few seconds each;
 the Decisions arm needs the Vertex arm's run first.
-
-New runs default to semantic weight 0.85; add `--semantic-weight 0.5` to the first `run` to reproduce the published numbers.
 
 Optional and the expensive arm, the 4M context window:
 
