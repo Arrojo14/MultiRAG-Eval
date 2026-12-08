@@ -17,7 +17,7 @@ from google.auth.transport.requests import AuthorizedSession
 from google.genai import _interactions, errors, types
 from openai import OpenAI
 
-from multirag_eval import prices
+from multirag_eval import prices, prompts
 from multirag_eval.corpus.tokens import TokenCounter
 from multirag_eval.schemas import (
     MAX_OUTPUT_TOKENS,
@@ -29,21 +29,12 @@ from multirag_eval.schemas import (
 )
 from multirag_eval.store import CallRecord, CallTag, Store
 
-ANSWER_SYSTEM_PROMPT = (
-    "You are a financial analyst answering questions about company filings "
-    "(10-K, 10-Q, 8-K and earnings releases). "
-    "Use only the context provided in this conversation; do not use outside knowledge. "
-    "Give the direct answer first, in one to three sentences, with its unit and the period it refers to. "  # noqa: E501
-    "When the answer needs a calculation, show the inputs and the result in one short line. "
-    "If the context does not contain the information needed to answer, reply exactly: "
-    "Cannot be answered from the provided context."
-)
-EXCERPTS_PREAMBLE = "The following are excerpts from company filings."
-WARM_UP_QUESTION = "Reply with the single word READY."
+ANSWER_SYSTEM_PROMPT = prompts.load("answer_system")
+EXCERPTS_PREAMBLE = prompts.load("excerpts_preamble")
+WARM_UP_QUESTION = prompts.load("warm_up_question")
+QUESTION_MESSAGE = prompts.load("question_message")
 RELEVANCE_KEY = "relevant"
-RELEVANCE_INSTRUCTION = (
-    'Does this passage contain information needed to answer the question: "{question}"?'
-)
+RELEVANCE_INSTRUCTION = prompts.load("relevance_instruction")
 SUBQ = "subq"
 SUBQ_MODEL = "subq-savant-1.4"
 SUBQ_REASONING_EFFORT = "high"
@@ -100,7 +91,7 @@ def build_question_message(question: str) -> str:
     Returns:
         `Question: {question}`.
     """
-    return f"Question: {question}"
+    return QUESTION_MESSAGE.format(question=question)
 
 
 class SubQ:

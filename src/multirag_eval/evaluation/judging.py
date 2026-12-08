@@ -4,10 +4,10 @@ import json
 import random
 from collections import Counter
 from collections.abc import Mapping
-from importlib import resources
 from pathlib import Path
 from typing import Any
 
+from multirag_eval import prompts
 from multirag_eval.schemas import Question
 from multirag_eval.store import Store
 
@@ -19,7 +19,6 @@ MAX_REASON_WORDS = 30
 SHUFFLE_SEED = 20261206
 BATCH_SIZE = 30
 KEY_FILE = "key.jsonl"
-BRIEF_FILE = "judge_brief.txt"
 BATCH_PLACEHOLDER = "<BATCH_PATH>"
 VERDICTS_PLACEHOLDER = "<VERDICTS_PATH>"
 
@@ -57,7 +56,7 @@ def read_judge_brief() -> str:
     Returns:
         The brief, holding `BATCH_PLACEHOLDER` and `VERDICTS_PLACEHOLDER`.
     """
-    return resources.files(__name__).joinpath(BRIEF_FILE).read_text(encoding="utf-8")
+    return prompts.load("judge_brief")
 
 
 def fill_judge_brief(brief: str, batch_path: Path, verdicts_path: Path) -> str:

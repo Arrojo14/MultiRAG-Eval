@@ -1,0 +1,1 @@
+Does this passage contain information needed to answer the question: "{question}"?

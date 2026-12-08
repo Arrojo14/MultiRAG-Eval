@@ -14,7 +14,7 @@ export function SpendPanel({ spend }: { spend: RunSummary['spend'] }) {
     <Panel
       title="Spend against budget"
       subtitle="Total cost_usd of every call, per provider; budgets are reference lines, not limits"
-      note="Mining is embed_sample, mine_probe and mine_embed. Corpus-level preparation excludes mining and is shared by all runs; re-warms are arm 3 cache warm-ups after the first."
+      note="Mining is embed_sample, mine_probe and mine_embed. Corpus-level preparation excludes mining and is shared by all runs; re-warms are 4M context window cache warm-ups after the first."
     >
       {spend.providers.map((row) => {
         const share = Math.min(row.total_usd / row.budget_usd, 1)

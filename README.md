@@ -2,12 +2,14 @@
 
 A learning benchmark that compares three ways of answering questions over real financial filings:
 
-- **`hybrid_vertex`**: hybrid retrieval (`gemini-embedding-2` vectors and BM25 in LanceDB, fused
-  by reciprocal rank fusion, top 10) reranked by Vertex AI Search Ranking, top 5 sent to the
-  answer model.
-- **`hybrid_decisions`**: the same 10 candidates reranked by Gemini Decisions relevance (P(yes)
-  that the passage holds what the question needs), top 5 sent to the answer model.
-- **`full_context`**: no retrieval; the whole 2.8M-token corpus in one cached SubQ prompt.
+- **Hybrid RAG + Vertex reranker** (`hybrid_vertex`): hybrid retrieval (`gemini-embedding-2`
+  vectors and BM25 in LanceDB, fused by reciprocal rank fusion, top 10) reranked by Vertex AI
+  Search Ranking, top 5 sent to the answer model.
+- **Hybrid RAG + Decisions reranker** (`hybrid_decisions`): the same 10 candidates reranked by
+  Gemini Decisions relevance (P(yes) that the passage holds what the question needs), top 5 sent
+  to the answer model.
+- **4M context window** (`full_context`): no retrieval; the whole 2.8M-token corpus in one cached
+  SubQ prompt.
 
 Every answer comes from SubQ Savant 1.4 with the same system prompt, so retrieval is the variable.
 The questions are FinanceBench's: 95 questions over 38 filings (10-K, 10-Q, 8-K and earnings
@@ -22,16 +24,16 @@ Strict accuracy (partial answers count as wrong), all 95 questions:
 
 | Arm | Corrected key | Original key |
 |---|---|---|
-| `full_context` | 88.4% | 84.2% |
-| `hybrid_vertex` | 83.2% | 78.9% |
-| `hybrid_decisions` | 82.1% | 77.9% |
+| 4M context window | 88.4% | 84.2% |
+| Hybrid RAG + Vertex reranker | 83.2% | 78.9% |
+| Hybrid RAG + Decisions reranker | 82.1% | 77.9% |
 
 The corrected key fixes 5 questionable FinanceBench gold answers, chosen because every arm missed
 them, so the correction can only raise scores. The differences between the three arms are within
 noise at n = 95.
 
-`full_context` costs about $0.028 per question after a $0.28 warm-up, against about $0.0015 for
-the hybrid arms; its median latency is about 18 s against about 5 s.
+The 4M context window costs about $0.028 per question after a $0.28 warm-up, against about
+$0.0015 for the hybrid arms; its median latency is about 18 s against about 5 s.
 
 Two retrieval approaches built on a vector of Decisions probabilities (JEV) were also tried and
 removed: they were clearly worse.
@@ -45,8 +47,8 @@ From a clone to a first small result for a few dollars at most. The pilot below 
 
 - Python 3.14 and [uv](https://docs.astral.sh/uv/); Node.js and npm for the dashboard; Claude Code
   for the judging step.
-- A SubQ account and API key. `full_context` on the full corpus needs at least 5M input tokens per
-  minute; the pilot is small.
+- A SubQ account and API key. The 4M context window on the full corpus needs at least 5M input
+  tokens per minute; the pilot is small.
 - A Google Cloud project with billing on and the Vertex AI and Discovery Engine APIs enabled, and
   these logins (if the first rank call returns 403, the account also needs a Discovery Engine IAM
   role on the project):
@@ -100,11 +102,11 @@ uv run multirag-eval run --run demo --arm hybrid_decisions
 ```
 
 The first `run` of a name fixes its scope (`--filings`, `--limit`); later calls for the same name
-omit both and read the stored scope. `hybrid_vertex` costs about $0.0015 per question (SubQ and
-Vertex ranking) and `hybrid_decisions` about $0.0012, a few seconds each; it needs
-`hybrid_vertex` first.
+omit both and read the stored scope. Hybrid RAG + Vertex reranker costs about $0.0015 per question
+(SubQ and Vertex ranking) and Hybrid RAG + Decisions reranker about $0.0012, a few seconds each;
+the Decisions arm needs the Vertex arm's run first.
 
-Optional and the expensive arm, `full_context`:
+Optional and the expensive arm, the 4M context window:
 
 ```sh
 uv run multirag-eval run --run demo --arm full_context
@@ -123,7 +125,7 @@ uv run multirag-eval judge export --run demo --round primary
 
 This writes, in `data/judging/demo/primary/`, each `batch_NNN.jsonl` and beside it one ready
 brief per judge: `batch_NNN.opus.brief.txt` and `batch_NNN.sonnet.brief.txt`, with the batch and
-verdict paths filled in (the template is `src/multirag_eval/evaluation/judge_brief.txt`). For each
+verdict paths filled in (the template is `src/multirag_eval/prompts/judge_brief.txt`). For each
 batch, start two fresh zero-context Claude Code sub-agents, one Opus and one Sonnet (both at high
 effort), and give each its brief as the whole prompt. Each writes
 `batch_NNN.{judge}.verdicts.jsonl` in the same folder. A judge must see nothing else: no other
@@ -152,7 +154,7 @@ The dashboard reads `data/benchmark.sqlite`; set `DASHBOARD_API` when the API ru
 port. It has two views: the run dashboard (arm comparison and per-question drill-down with
 answers, verdicts, retrieved chunks and timed calls) and the document preparation view.
 
-**Cost of the whole pilot above:** about $0.04 for steps 3 and 4 without `full_context`.
+**Cost of the whole pilot above:** about $0.04 for steps 3 and 4 without the 4M context window.
 
 ## Corrected answer key
 

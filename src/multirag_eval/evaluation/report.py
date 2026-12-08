@@ -30,6 +30,15 @@ ARM_ORDER = (
     schemas.HYBRID_DECISIONS,
     JEV_BM25,
 )
+# Display labels; the ids stay in the database, the summary and the CLI.
+ARM_LABELS = {
+    schemas.HYBRID_VERTEX: "Hybrid RAG + Vertex reranker",
+    JEV: "Arm 2a JEV (removed, R21)",
+    JEV_VERTEX: "Arm 2b JEV + Vertex (removed, R21)",
+    schemas.FULL_CONTEXT: "4M context window",
+    schemas.HYBRID_DECISIONS: "Hybrid RAG + Decisions reranker",
+    JEV_BM25: "JEV + BM25 (retrieval only) (removed, R21)",
+}
 BUDGETS_USD = {model_calls.SUBQ: 7.0, model_calls.GOOGLE: 3.0}
 NOISE_NOTE = (
     "With N ≈ {n} questions, differences under about 10 points are within noise; see the intervals."
@@ -51,6 +60,7 @@ _STORED_ARMS = (
 )
 _MS_PER_MINUTE = 60_000
 _ACCURACY_WIDTH = 22
+_ARM_COLUMNS = ("arm", "a", "b")
 
 Rows = Sequence[Row]
 Table = list[dict[str, Any]]
@@ -158,6 +168,18 @@ def read_reported_arms(store: Store, run_id: str) -> list[str]:
     return [arm for arm in ARM_ORDER if arm in schemas.ARMS or arm in stored]
 
 
+def label_arm(arm: str) -> str:
+    """Return an arm's display label.
+
+    Args:
+        arm: The arm id, such as `full_context`.
+
+    Returns:
+        Its label from `ARM_LABELS`, the id itself for an unknown arm.
+    """
+    return ARM_LABELS.get(arm, arm)
+
+
 def write_report(summary: Mapping[str, Any], output_path: Path) -> None:
     """Write a summary as markdown: every scalar and table of it, in order.
 
@@ -182,12 +204,13 @@ def format_accuracy_table(rows: Table, keys: Sequence[str]) -> str:
     Returns:
         The table, a header line then one line per arm.
     """
-    width = max(len(row["arm"]) for row in rows)
+    names = [label_arm(row["arm"]) for row in rows]
+    width = max(map(len, names))
     titles = [f"{key} key" if key else "strict accuracy" for key in keys]
     lines = ["  ".join([f"{'arm':<{width}}", *(f"{t:<{_ACCURACY_WIDTH}}" for t in titles)])]
-    for row in rows:
+    for name, row in zip(names, rows, strict=True):
         cells = [_accuracy_cell(row, f"{key}_" if key else "") for key in keys]
-        lines.append("  ".join([f"{row['arm']:<{width}}", *cells]))
+        lines.append("  ".join([f"{name:<{width}}", *cells]))
     return "\n".join(line.rstrip() for line in lines)
 
 
@@ -484,11 +507,11 @@ def _project(
             own = [c for c in pilot if c["arm"] == arm and c["provider"] == provider]
             if usd := _cost(own) / max(len(ids), 1):
                 formula = f"{full_n} x ${usd:.6f} pilot cost per query"
-                items.append(_item(f"{arm} queries", provider, formula, full_n * usd))
+                items.append(_item(f"{label_arm(arm)} queries", provider, formula, full_n * usd))
     for row in latency:
         ms = row["median_ms"] or 0.0
         formula = f"{full_n} x {ms:.0f} ms median end to end"
-        wall.append(_wall(f"{row['arm']} queries", formula, full_n * ms))
+        wall.append(_wall(f"{label_arm(row['arm'])} queries", formula, full_n * ms))
     extra, inputs = _project_arm_three(calls, ref, items)
     totals = []
     for row in providers:
@@ -518,9 +541,10 @@ def _project_arm_three(calls: Rows, ref: Reference, items: Table) -> tuple[float
     answer = prompt * rate + output * prices.SUBQ_OUTPUT_USD_PER_TOKEN
     uncached = prompt * input_rate + output * prices.SUBQ_OUTPUT_USD_PER_TOKEN
     warm = f"R {ratio:.3f} x {tokens} o200k tokens x ${input_rate:.2e}"
-    items.append(_item("full_context warm-up", model_calls.SUBQ, warm, prompt * input_rate))
+    name = label_arm(schemas.FULL_CONTEXT)
+    items.append(_item(f"{name} warm-up", model_calls.SUBQ, warm, prompt * input_rate))
     formula = f"{full_n} x ${answer:.4f} at the pilot's cached share"
-    items.append(_item("full_context queries", model_calls.SUBQ, formula, full_n * answer))
+    items.append(_item(f"{name} queries", model_calls.SUBQ, formula, full_n * answer))
     inputs = {"full_run_questions": full_n, "full_context_o200k_tokens": tokens}
     inputs |= {"subq_ratio": ratio, "pilot_cached_share": cached, "mean_output_tokens": output}
     return full_n * (uncached - answer), inputs
@@ -554,7 +578,8 @@ def render_section(title: str, node: Any, level: int) -> list[str]:
     lines += [f"- {k.replace('_', ' ')}: {_fmt(k, v)}" for k, v in scalars.items()]
     for key, value in node.items():
         if key not in scalars:
-            lines += render_section(key.replace("_", " ").capitalize(), value, level + 1)
+            heading = ARM_LABELS.get(key) or key.replace("_", " ").capitalize()
+            lines += render_section(heading, value, level + 1)
     return lines
 
 
@@ -566,9 +591,11 @@ def _table(rows: Table) -> list[str]:
 
 
 def _fmt(key: str, value: Any) -> str:
-    """Format a figure by its key suffix: `_share` percent, `_usd` dollars, `_ms` milliseconds."""
+    """Format a cell: an arm by its label, a figure by its key suffix (`_share`, `_usd`, `_ms`)."""
     if value is None:
         return "-"
+    if key in _ARM_COLUMNS:
+        return label_arm(value)
     if key.endswith("_share"):
         return f"{value:.1%}"
     if key.endswith("_usd"):

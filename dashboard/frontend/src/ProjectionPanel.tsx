@@ -16,7 +16,7 @@ export function ProjectionPanel({ projection }: { projection: Projection }) {
       <Panel
         title="Full-run projection per provider"
         subtitle="Spend so far plus the projected remaining preparation and queries, against the budgets"
-        note="Worst case: arm 3 answers never hit the cache, so every question pays the uncached prompt."
+        note="Worst case: 4M context window answers never hit the cache, so every question pays the uncached prompt."
       >
         <table>
           <thead>

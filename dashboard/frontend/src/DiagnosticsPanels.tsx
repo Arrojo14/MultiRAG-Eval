@@ -42,11 +42,11 @@ function Stat({ label, value }: StatProps) {
   )
 }
 
-/** Arm 3's cold call and cache re-warms, kept out of the warm-latency figures. */
+/** The 4M context window's cold call and cache re-warms, kept out of the warm-latency figures. */
 export function ArmThreePanel({ line }: { line: FullContextLine }) {
   return (
     <Panel
-      title="Arm 3 cache: cold call and re-warms"
+      title="4M context window cache: cold call and re-warms"
       subtitle="The first warm_cache call primes the cached prefix; a re-warm is a question whose prefix was no longer cached"
       note="The cold call is preparation, not part of the latency figures. A re-warm's answer counts for quality; its cost and time are on this line."
     >

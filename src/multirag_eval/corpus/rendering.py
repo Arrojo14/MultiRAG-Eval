@@ -2,10 +2,12 @@
 
 from collections.abc import Sequence
 
+from multirag_eval import prompts
 from multirag_eval.corpus.financebench import Document
 from multirag_eval.schemas import ParsedPage
 
 FILING_SEPARATOR = "\n\n"
+FULL_CONTEXT_PREAMBLE = prompts.load("full_context_preamble")
 
 
 def render_filing(document: Document, pages: Sequence[ParsedPage]) -> str:
@@ -34,7 +36,7 @@ def render_context_message(filing_blocks: Sequence[str]) -> str:
     Returns:
         The count line, then the blocks separated by one blank line.
     """
-    preamble = f"The following are {len(filing_blocks)} company filings."
+    preamble = FULL_CONTEXT_PREAMBLE.format(n=len(filing_blocks))
     return FILING_SEPARATOR.join([preamble, *filing_blocks])
 
 

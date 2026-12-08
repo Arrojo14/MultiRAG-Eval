@@ -34,14 +34,14 @@ export function FullContextSection() {
   const fits = data.estimated_subq_tokens <= data.window_limit_tokens
   return (
     <section className="prep-section">
-      <h2>5. The full-context path (Arm 3, SubQ)</h2>
+      <h2>5. The full-context path (4M context window, SubQ)</h2>
       <p className="muted">
         No chunks and no context file here: each <code>run --arm full_context</code> command renders the run's filings from the
         parsed pages into one context message in memory, so every call of the command sends a byte-identical prefix that
         SubQ can cache. The excerpts below are rendered now, by the same functions.
       </p>
       <div className="grid">
-        <Panel title="The three messages of every Arm 3 call" subtitle="model_calls.py and corpus/rendering.py">
+        <Panel title="The three messages of every 4M context window call" subtitle="model_calls.py and corpus/rendering.py">
           <ol className="messages">
             <li><b>system</b>: the answer prompt every arm shares.</li>
             <li>

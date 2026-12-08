@@ -19,11 +19,11 @@ const REMOVED_LABEL = 'removed, R21'
 export const ARM_ORDER = [...ANSWERING_ARMS, RETRIEVAL_ONLY_ARM] as const
 
 const ARM_NAMES: Record<string, string> = {
-  hybrid_vertex: 'Arm 1 hybrid + Vertex',
+  hybrid_vertex: 'Hybrid RAG + Vertex reranker',
   jev: 'Arm 2a JEV',
   jev_vertex: 'Arm 2b JEV + Vertex',
-  full_context: 'Arm 3 full context',
-  hybrid_decisions: 'Add-on hybrid + Decisions rerank',
+  full_context: '4M context window',
+  hybrid_decisions: 'Hybrid RAG + Decisions reranker',
   jev_bm25: 'JEV + BM25 (retrieval only)',
 }
 

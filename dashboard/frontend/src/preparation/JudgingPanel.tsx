@@ -64,7 +64,7 @@ export function JudgingPanel() {
       </table>
       <details className="table-view">
         <summary>
-          The judge brief, verbatim from evaluation/judge_brief.txt (<code>judge export</code> writes it beside each batch,
+          The judge brief, verbatim from prompts/judge_brief.txt (<code>judge export</code> writes it beside each batch,
           once per judge, with the batch and verdict paths filled in)
         </summary>
         <pre className="excerpt">{data.rubric}</pre>

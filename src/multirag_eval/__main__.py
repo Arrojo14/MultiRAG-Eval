@@ -40,6 +40,7 @@ from multirag_eval.evaluation.judging import (
 )
 from multirag_eval.evaluation.report import (
     format_accuracy_table,
+    label_arm,
     load_reference,
     summarise_run,
     write_report,
@@ -373,7 +374,8 @@ def _build_parser() -> argparse.ArgumentParser:
     prepare.add_argument("--filings", type=_split_filings, metavar="A,B,C")
     run = commands.add_parser("run", help="answer the run's questions with one arm (paid)")
     run.add_argument("--run", required=True, metavar="NAME")
-    run.add_argument("--arm", required=True, choices=ARMS)
+    arm_help = "; ".join(f"{arm} = {label_arm(arm)}" for arm in ARMS)
+    run.add_argument("--arm", required=True, choices=ARMS, help=arm_help)
     run.add_argument("--filings", type=_split_filings, metavar="A,B,C")
     run.add_argument("--limit", type=int, metavar="N")
     judge = commands.add_parser("judge", help="blind judging files (free)")

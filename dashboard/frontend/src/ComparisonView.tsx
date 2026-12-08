@@ -139,12 +139,12 @@ export function ComparisonView({ summary, calls, correctedKey }: ComparisonViewP
       <div className="grid">
         <Panel
           title={isPilot ? PILOT_PREPARATION_TITLE : FULL_PREPARATION_TITLE}
-          subtitle="Paid in preparation; the lighter segment is the embedding cost attributed from arm 1, included in the total"
+          subtitle="Paid in preparation; the lighter segment is the embedding cost attributed from Hybrid RAG + Vertex reranker, included in the total"
           note={
             <>
               {FOOTNOTE_MARK} JEV and JEV + Vertex (removed, R21): {cost.preparation_note}
               <br />
-              Arm 3 is its first cache warm-up; the add-on inherits arm 1.
+              4M context window is its first cache warm-up; Hybrid RAG + Decisions reranker inherits Hybrid RAG + Vertex reranker.
             </>
           }
         >
@@ -155,7 +155,7 @@ export function ComparisonView({ summary, calls, correctedKey }: ComparisonViewP
               (row) => row.attributed_embed_sample_usd ?? 0,
             )}
             format={usd}
-            extraLabel="attributed from arm 1"
+            extraLabel="attributed from Hybrid RAG + Vertex reranker"
             marked={ATTRIBUTED_ARMS}
             mark={FOOTNOTE_MARK}
           />
