@@ -8,9 +8,15 @@ import { QuestionPage } from './QuestionPage'
 import { PREPARATION_HASH, useRoute } from './route'
 import type { CallsGroup, CorrectedKey, QuestionRow, RunRow, RunSummary } from './types'
 
-/** Pick the latest full run, else the latest run; `runs` is newest first. */
+/** Pick the first run: the API lists the headline view first when it exists, then the newest run. */
 function defaultRun(runs: RunRow[]): string | null {
-  return (runs.find((run) => run.run_id === 'full') ?? runs[0])?.run_id ?? null
+  return runs[0]?.run_id ?? null
+}
+
+/** Name a run in the picker: the headline view by its caption, a real run with its fusion weight. */
+function runLabel(run: RunRow): string {
+  if (run.caption !== null) return `${run.run_id}: ${run.caption}`
+  return `${run.run_id} · ${run.semantic_weight} semantic (${run.questions} questions, ${run.answers} answers)`
 }
 
 /** Keep the corrected-key data only while it belongs to the summary on screen (data stays while loading). */
@@ -28,6 +34,7 @@ export default function App() {
   const runs = useFetch<RunRow[]>('/api/runs')
   const [chosenRun, setChosenRun] = useState<string | null>(null)
   const runId = chosenRun ?? defaultRun(runs.data ?? [])
+  const caption = runs.data?.find((run) => run.run_id === runId)?.caption ?? null
   const summary = useFetch<RunSummary>(route.view === 'comparison' ? runUrl('/api/summary', runId) : null)
   const calls = useFetch<CallsGroup[]>(route.view === 'comparison' ? runUrl('/api/calls', runId) : null)
   const correctedKey = useFetch<CorrectedKey | null>(
@@ -57,7 +64,7 @@ export default function App() {
             <select value={runId ?? ''} onChange={(event) => setChosenRun(event.target.value)}>
               {(runs.data ?? []).map((run) => (
                 <option key={run.run_id} value={run.run_id}>
-                  {run.run_id} ({run.questions} questions, {run.answers} answers)
+                  {runLabel(run)}
                 </option>
               ))}
             </select>
@@ -80,7 +87,7 @@ export default function App() {
       {route.view === 'comparison' && (
         <div className={summary.loading ? 'refetching' : undefined}>
           {summary.error && <p className="error">Could not load the summary: {summary.error}</p>}
-          {summary.data && isCorrectedKeySettled(correctedKey, summary.data.run_id) && <ComparisonView summary={summary.data} calls={calls.data} correctedKey={correctedKeyOf(correctedKey.data, summary.data.run_id)} />}
+          {summary.data && isCorrectedKeySettled(correctedKey, summary.data.run_id) && <ComparisonView summary={summary.data} caption={caption} calls={calls.data} correctedKey={correctedKeyOf(correctedKey.data, summary.data.run_id)} />}
           {questions.data && <h2 className="section-title">Questions</h2>}
           {questions.data && <QuestionList rows={questions.data} />}
         </div>

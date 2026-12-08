@@ -214,6 +214,19 @@ def format_accuracy_table(rows: Table, keys: Sequence[str]) -> str:
     return "\n".join(line.rstrip() for line in lines)
 
 
+def judge_agreement(methods: Counter[str]) -> float | None:
+    """Give the share of judged answers on which Opus and Sonnet agreed.
+
+    Args:
+        methods: How many final labels each resolution method gave.
+
+    Returns:
+        Agreed over agreed, majority and disputed; None when nothing was judged.
+    """
+    judged = sum(methods[method] for method in _AGREEING)
+    return methods["agreed"] / judged if judged else None
+
+
 def _accuracy_cell(row: Mapping[str, Any], prefix: str) -> str:
     """Format one accuracy with its interval, such as `78.9% [70.1%, 85.6%]`."""
     accuracy, low, high = (
@@ -236,7 +249,7 @@ def _quality(
         rows.append(
             {"arm": arm, "accuracy_share": metrics.strict_accuracy(values)}
             | {"ci_low_share": low, "ci_high_share": high, **shares}
-            | {"judges_agree_share": _agreement(counts)}
+            | {"judges_agree_share": judge_agreement(counts)}
         )
     for a, b in itertools.combinations(labels, 2):
         result = metrics.paired_bootstrap(
@@ -251,18 +264,12 @@ def _quality(
     )[0][0]
     return {
         "note": NOISE_NOTE.format(n=len(labels[schemas.HYBRID_VERTEX])),
-        "judges_agree_share": _agreement(methods),
+        "judges_agree_share": judge_agreement(methods),
         "tiebreak_verdicts": tiebreaks,
         "disputed": methods["disputed"],
         "arms": rows,
         "pairs": pairs,
     }
-
-
-def _agreement(methods: Counter[str]) -> float | None:
-    """Share of judged answers on which Opus and Sonnet agreed."""
-    judged = sum(methods[method] for method in _AGREEING)
-    return methods["agreed"] / judged if judged else None
 
 
 def _read_spans(store: Store, run_id: str, chunks: Mapping[str, schemas.Chunk]) -> Spans:

@@ -25,6 +25,8 @@ const ATTRIBUTED_ARMS = new Set(['jev', 'jev_vertex'])
 
 interface ComparisonViewProps {
   summary: RunSummary
+  /** The headline view's caption; null for a real run. */
+  caption: string | null
   calls: CallsGroup[] | null
   correctedKey: CorrectedKey | null
 }
@@ -55,7 +57,7 @@ function failedArms(summary: RunSummary): string {
 }
 
 /** The comparison view: quality, retrieval, cost, latency, spend, projection and the calls ledger. */
-export function ComparisonView({ summary, calls, correctedKey }: ComparisonViewProps) {
+export function ComparisonView({ summary, caption, calls, correctedKey }: ComparisonViewProps) {
   const { quality, retrieval, cost_latency: cost } = summary
   const isPilot = summary.run_id === PILOT_RUN
   const failed = failedArms(summary)
@@ -67,6 +69,7 @@ export function ComparisonView({ summary, calls, correctedKey }: ComparisonViewP
   return (
     <>
       <div className="banner">
+        {caption && <p><strong>{caption}</strong></p>}
         {correctedKey && (
           <p>
             Strict accuracy under the corrected answer key (R22): {headlineLine(headline)}. {correctedKey.headline_caveat}

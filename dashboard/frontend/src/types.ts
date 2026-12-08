@@ -6,6 +6,10 @@ export interface RunRow {
   filings: number
   questions: number
   answers: number
+  /** The vector share of the hybrid fusion; null for the headline view. */
+  semantic_weight: number | null
+  /** Set only on the headline view, which takes each arm from its best run. */
+  caption: string | null
 }
 
 export interface QualityArm {

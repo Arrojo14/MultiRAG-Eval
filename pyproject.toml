@@ -47,3 +47,5 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The dashboard API is a top-level package beside src, not installed.
+pythonpath = ["."]

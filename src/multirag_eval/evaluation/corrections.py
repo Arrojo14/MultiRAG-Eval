@@ -211,8 +211,8 @@ def summarise_corrections(
         raise ValueError(f"run {run_id} does not exist")
     corrections = load_corrections(judging_dir / corrected_run / CORRECTIONS_FILE)
     corrected_ids = {c.question_id for c in corrections if c.is_corrected}
-    original = _read_final_labels(store, run_id, scope.question_ids)
-    rescored = _read_final_labels(store, corrected_run, sorted(corrected_ids))
+    original = read_final_labels(store, run_id, scope.question_ids)
+    rescored = read_final_labels(store, corrected_run, sorted(corrected_ids))
     if not any(label for labels in rescored.values() for label in labels.values()):
         raise ValueError(f"run {corrected_run} has no final verdicts: judge and resolve it")
     merged = {arm: merge_labels(original[arm], rescored[arm], corrected_ids) for arm in original}
@@ -224,8 +224,8 @@ def summarise_corrections(
     ]
     return {
         "accuracy": accuracy,
-        "pairs_original_key": _pairs(original),
-        "pairs_corrected_key": _pairs(merged),
+        "pairs_original_key": pair_differences(original),
+        "pairs_corrected_key": pair_differences(merged),
         "adjudication": [_adjudication(c, original, rescored) for c in corrections],
     }
 
@@ -247,13 +247,43 @@ def write_corrected_report(
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def _read_final_labels(store: Store, run_id: str, ids: Sequence[str]) -> dict[str, Labels]:
-    """Read the final label per runnable arm and question; None for a missing one."""
+def read_final_labels(store: Store, run_id: str, ids: Sequence[str]) -> dict[str, Labels]:
+    """Read the final label per runnable arm and question.
+
+    Args:
+        store: The benchmark database.
+        run_id: The run.
+        ids: The questions to read, in the order the labels keep.
+
+    Returns:
+        Per runnable arm, the label per question; None for a missing one.
+    """
     rows = store.read(
         "SELECT arm, question_id, label FROM final_verdicts WHERE run_id = ?", (run_id,)
     )
     final = {(arm, question_id): label for arm, question_id, label in rows}
     return {arm: {q: final.get((arm, q)) for q in ids} for arm in schemas.ARMS}
+
+
+def pair_differences(labels: Mapping[str, Labels]) -> list[dict[str, Any]]:
+    """Bootstrap the accuracy difference of every pair of runnable arms.
+
+    Args:
+        labels: Per runnable arm, the label per question, every arm in the same question order.
+
+    Returns:
+        One row per pair: `a`, `b`, `diff_share` and its 95% interval.
+    """
+    rows = []
+    for a, b in itertools.combinations(schemas.ARMS, 2):
+        result = metrics.paired_bootstrap(
+            *[[v == "correct" for v in labels[arm].values()] for arm in (a, b)]
+        )
+        rows.append(
+            {"a": a, "b": b, "diff_share": result.diff}
+            | {"ci_low_share": result.ci_low, "ci_high_share": result.ci_high}
+        )
+    return rows
 
 
 def _accuracy(key: str, labels: Labels) -> dict[str, float]:
@@ -265,20 +295,6 @@ def _accuracy(key: str, labels: Labels) -> dict[str, float]:
         f"{key}_ci_low_share": low,
         f"{key}_ci_high_share": high,
     }
-
-
-def _pairs(labels: Mapping[str, Labels]) -> list[dict[str, Any]]:
-    """Paired bootstrap of the accuracy difference of every pair of runnable arms."""
-    rows = []
-    for a, b in itertools.combinations(schemas.ARMS, 2):
-        result = metrics.paired_bootstrap(
-            *[[v == "correct" for v in labels[arm].values()] for arm in (a, b)]
-        )
-        rows.append(
-            {"a": a, "b": b, "diff_share": result.diff}
-            | {"ci_low_share": result.ci_low, "ci_high_share": result.ci_high}
-        )
-    return rows
 
 
 def _adjudication(
