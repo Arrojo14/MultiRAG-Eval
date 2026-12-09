@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useFetch } from '../api'
 import type { PageRef, PreparationOverview } from '../preparationTypes'
-import { CoverageSection } from './CoverageSection'
+import { CoverageSection, FilingCoveragePanel } from './CoverageSection'
 import { EvidenceSection } from './EvidenceSection'
 import { FullContextSection } from './FullContextSection'
 import { OverlapSection } from './OverlapSection'
@@ -40,6 +40,7 @@ export function PreparationView() {
           <CoverageSection overview={data} />
           <FullContextSection />
           <EvidenceSection onOpenPage={openPage} />
+          <FilingCoveragePanel filings={data.filings} />
         </>
       )}
     </div>

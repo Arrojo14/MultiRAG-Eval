@@ -51,6 +51,15 @@ function IndexCard({ index }: { index: IndexStatus }) {
   )
 }
 
+/** Coverage per filing, the last panel of the preparation view. */
+export function FilingCoveragePanel({ filings }: { filings: FilingCoverage[] }) {
+  return (
+    <Panel title="Coverage per filing" subtitle="Manifest order; page indexes are 0-based">
+      <FilingTable filings={filings} />
+    </Panel>
+  )
+}
+
 function FilingTable({ filings }: { filings: FilingCoverage[] }) {
   return (
     <div className="table-scroll">
@@ -90,7 +99,7 @@ function FilingTable({ filings }: { filings: FilingCoverage[] }) {
   )
 }
 
-/** Question 4: the checks that exist, coverage per filing, and the index status. */
+/** Question 4: the checks that exist and the index status; coverage per filing closes the view. */
 export function CoverageSection({ overview }: { overview: PreparationOverview }) {
   const counts = { pass: 0, fail: 0, pending: 0 }
   overview.checks.forEach((check) => (counts[check.status] += 1))
@@ -120,9 +129,6 @@ export function CoverageSection({ overview }: { overview: PreparationOverview })
         </Panel>
         <IndexCard index={overview.index} />
       </div>
-      <Panel title="Coverage per filing" subtitle="Manifest order; page indexes are 0-based">
-        <FilingTable filings={overview.filings} />
-      </Panel>
       <details className="table-view">
         <summary>{overview.tests.length} tests guard this pipeline (read from tests/, not run by the dashboard; `uv run pytest` runs them)</summary>
         <table>
