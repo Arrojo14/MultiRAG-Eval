@@ -616,22 +616,11 @@ details.table-view summary {
   gap: 12px;
 }
 
-.spend-lines {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
-}
-
-.spend-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 2px 0;
-  border-top: 1px solid var(--grid);
-}
-
-.spend-line dt,
-.spend-line dd {
-  margin: 0;
+.spend-total {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .meter {

@@ -1,5 +1,9 @@
-"""Tests for the arm labels, the terminal accuracy table and the markdown tables of `report`."""
+"""Tests for the arm labels, the accuracy and markdown tables, and the spend of `report`."""
 
+from typing import Any
+
+from multirag_eval import schemas
+from multirag_eval.evaluation import report
 from multirag_eval.evaluation.report import format_accuracy_table, render_section
 
 
@@ -60,3 +64,40 @@ def test_markdown_tables_show_arm_labels_and_removed_arms_keep_their_suffix() ->
     lines = render_section("Results", summary, 1)
     assert "| Hybrid RAG + Decisions reranker | Arm 2a JEV (removed, R21) | 50.0% |" in lines
     assert "## 4M context window" in lines
+
+
+def _call(run_id: str | None, arm: str | None, cost_usd: float) -> dict[str, Any]:
+    """Give the fields of one `calls` row that spend reads."""
+    return {"run_id": run_id, "arm": arm, "cost_usd": cost_usd}
+
+
+def test_spend_sums_every_call_per_method() -> None:
+    """Run calls count under their arm, corpus-level ones as preparation, removed arms apart."""
+    calls = [
+        _call("full", schemas.HYBRID_VERTEX, 1.0),
+        _call("full_w80", schemas.HYBRID_VERTEX, 0.5),
+        _call("full", schemas.HYBRID_DECISIONS, 0.25),
+        _call("full", schemas.FULL_CONTEXT, 3.0),
+        _call(None, schemas.HYBRID_VERTEX, 0.75),
+        _call(None, report.JEV, 2.0),
+        _call("full", report.JEV_VERTEX, 0.5),
+    ]
+
+    spend = report.summarise_spend(calls)
+
+    assert spend["total_usd"] == 8.0
+    assert spend["methods"] == [
+        {"method": schemas.HYBRID_VERTEX, "usd": 1.5},
+        {"method": schemas.HYBRID_DECISIONS, "usd": 0.25},
+        {"method": schemas.FULL_CONTEXT, "usd": 3.0},
+        {"method": report.CORPUS_PREPARATION, "usd": 0.75},
+        {"method": report.EARLIER_EXPERIMENTS, "usd": 2.5},
+    ]
+
+
+def test_spend_leaves_out_earlier_experiments_that_cost_nothing() -> None:
+    """Without removed-arm spend, only the current methods are listed."""
+    spend = report.summarise_spend([_call("full", schemas.FULL_CONTEXT, 1.0)])
+
+    assert [row["method"] for row in spend["methods"]] == list(report.SPEND_METHODS)
+    assert spend["total_usd"] == 1.0

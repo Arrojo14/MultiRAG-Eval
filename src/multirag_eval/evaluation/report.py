@@ -40,6 +40,15 @@ ARM_LABELS = {
     JEV_BM25: "JEV + BM25 (retrieval only) (removed, R21)",
 }
 BUDGETS_USD = {model_calls.SUBQ: 7.0, model_calls.GOOGLE: 3.0}
+# Spend methods besides the current arms: corpus-level preparation, and the removed arms' calls.
+CORPUS_PREPARATION = "corpus_preparation"
+EARLIER_EXPERIMENTS = "earlier_experiments"
+SPEND_METHODS = (
+    schemas.HYBRID_VERTEX,
+    schemas.HYBRID_DECISIONS,
+    schemas.FULL_CONTEXT,
+    CORPUS_PREPARATION,
+)
 NOISE_NOTE = (
     "With N ≈ {n} questions, differences under about 10 points are within noise; see the intervals."
 )
@@ -145,11 +154,10 @@ def summarise_run(store: Store, run_id: str, reference: Reference) -> dict[str, 
         "quality": _quality(store, run_id, labels, final),
         "retrieval": _retrieval(spans, ids, reference, retrieving),
         "cost_latency": cost,
-        "spend": _spend(calls),
+        "spend": summarise_spend(calls),
     }
     if run_id == PILOT_RUN:
-        providers = summary["spend"]["providers"]
-        summary["projection"] = _project(store, calls, ids, cost["latency"], providers, reference)
+        summary["projection"] = _project(store, calls, ids, cost["latency"], reference)
     return summary
 
 
@@ -178,6 +186,28 @@ def label_arm(arm: str) -> str:
         Its label from `ARM_LABELS`, the id itself for an unknown arm.
     """
     return ARM_LABELS.get(arm, arm)
+
+
+def summarise_spend(calls: Rows) -> dict[str, Any]:
+    """Sum the recorded cost of every call, in total and per method.
+
+    Args:
+        calls: Every `calls` row, of every run and the corpus-level ones.
+
+    Returns:
+        `total_usd` and `methods`, one `{method, usd}` row per `SPEND_METHODS` entry, then
+        `EARLIER_EXPERIMENTS` when the removed arms cost anything.
+    """
+    by_method: Counter[str] = Counter()
+    for call in calls:
+        by_method[_spend_method(call)] += call["cost_usd"]
+    methods = list(SPEND_METHODS)
+    if by_method[EARLIER_EXPERIMENTS]:
+        methods.append(EARLIER_EXPERIMENTS)
+    return {
+        "total_usd": _cost(calls),
+        "methods": [{"method": method, "usd": by_method[method]} for method in methods],
+    }
 
 
 def write_report(summary: Mapping[str, Any], output_path: Path) -> None:
@@ -469,26 +499,15 @@ def _blocked(store: Store) -> Table:
     return [dict(r) | {"blocked_share": r["blocked"] / r["total"]} for r in rows]
 
 
-def _spend(calls: Rows) -> dict[str, Table]:
-    """Recorded cost per provider: mining, other corpus preparation, each run, re-warms."""
-    providers, runs = [], []
-    for provider, budget in BUDGETS_USD.items():
-        mine = [c for c in calls if c["provider"] == provider]
-        corpus = [c for c in mine if c["run_id"] is None]
-        mining = _cost([c for c in corpus if c["stage"] in schemas.MINING_STAGES])
-        providers.append(
-            {"provider": provider, "total_usd": _cost(mine), "budget_usd": budget}
-            | {"mining_usd": mining, "corpus_preparation_usd": _cost(corpus) - mining}
-            | {"rewarms_usd": _cost(_rewarms(mine))}
-        )
-        for run in sorted({c["run_id"] for c in mine if c["run_id"]}):
-            own = [c for c in mine if c["run_id"] == run and c["phase"] != schemas.CACHE_REWARM]
-            runs.append({"provider": provider, "run": run, "run_usd": _cost(own)})
-    return {"providers": providers, "runs": runs}
+def _spend_method(call: Row) -> str:
+    """Name the method a call's cost counts under."""
+    if call["arm"] not in schemas.ARMS:
+        return EARLIER_EXPERIMENTS
+    return CORPUS_PREPARATION if call["run_id"] is None else call["arm"]
 
 
 def _project(
-    store: Store, calls: Rows, ids: Sequence[str], latency: Table, providers: Table, ref: Reference
+    store: Store, calls: Rows, ids: Sequence[str], latency: Table, ref: Reference
 ) -> dict[str, Any]:
     """Project the full run's spend and wall time from the pilot, formulas shown."""
     full_n = ref.manifest.question_count
@@ -521,13 +540,14 @@ def _project(
         wall.append(_wall(f"{label_arm(row['arm'])} queries", formula, full_n * ms))
     extra, inputs = _project_arm_three(calls, ref, items)
     totals = []
-    for row in providers:
-        projected = sum(i["projected_usd"] for i in items if i["provider"] == row["provider"])
-        total = row["total_usd"] + projected
-        worst = total + (extra if row["provider"] == model_calls.SUBQ else 0.0)
+    for provider, budget in BUDGETS_USD.items():
+        spent = _cost([c for c in calls if c["provider"] == provider])
+        projected = sum(i["projected_usd"] for i in items if i["provider"] == provider)
+        total = spent + projected
+        worst = total + (extra if provider == model_calls.SUBQ else 0.0)
         totals.append(
-            {"provider": row["provider"], "spent_usd": row["total_usd"], "projected_usd": projected}
-            | {"total_usd": total, "budget_usd": row["budget_usd"], "worst_case_total_usd": worst}
+            {"provider": provider, "spent_usd": spent, "projected_usd": projected}
+            | {"total_usd": total, "budget_usd": budget, "worst_case_total_usd": worst}
         )
     return {"inputs": inputs, "items": items, "totals": totals, "wall_time": wall}
 

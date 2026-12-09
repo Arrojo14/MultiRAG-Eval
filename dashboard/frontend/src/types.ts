@@ -119,19 +119,9 @@ export interface CostLatency {
   year_mismatch: YearMismatchRow[]
 }
 
-export interface ProviderSpend {
-  provider: string
-  total_usd: number
-  budget_usd: number
-  mining_usd: number
-  corpus_preparation_usd: number
-  rewarms_usd: number
-}
-
-export interface RunSpend {
-  provider: string
-  run: string
-  run_usd: number
+export interface MethodSpend {
+  method: string
+  usd: number
 }
 
 export interface ProjectionItem {
@@ -175,7 +165,7 @@ export interface RunSummary {
   quality: Quality
   retrieval: RetrievalRow[]
   cost_latency: CostLatency
-  spend: { providers: ProviderSpend[]; runs: RunSpend[] }
+  spend: { total_usd: number; methods: MethodSpend[] }
   projection?: Projection
   filings: string[]
   progress: Progress[]

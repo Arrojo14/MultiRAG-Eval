@@ -1,58 +1,42 @@
+import { armColor, armName } from './arms'
 import { Panel } from './charts/Panel'
 import { pct, usd } from './format'
 import type { RunSummary } from './types'
 
-const PROVIDER_NAMES: Record<string, string> = { subq: 'SubQ', google: 'Google' }
-
-function providerName(provider: string): string {
-  return PROVIDER_NAMES[provider] ?? provider
+const METHOD_NAMES: Record<string, string> = {
+  corpus_preparation: 'Shared corpus preparation',
+  earlier_experiments: 'Earlier experiments',
 }
 
-/** Recorded spend per provider against the owner's budgets; the code never enforces them. */
+function methodName(method: string): string {
+  return METHOD_NAMES[method] ?? armName(method)
+}
+
+/** Everything recorded so far, every run and the corpus-level calls, split by method. */
 export function SpendPanel({ spend }: { spend: RunSummary['spend'] }) {
   return (
     <Panel
-      title="Spend against budget"
-      subtitle="Total cost_usd of every call, per provider; budgets are reference lines, not limits"
-      note="Mining is embed_sample, mine_probe and mine_embed. Corpus-level preparation excludes mining and is shared by all runs; re-warms are 4M context window cache warm-ups after the first."
+      title="Spend by method"
+      subtitle="Total cost_usd of every call in the database, whichever run is selected"
+      note="Shared corpus preparation is the corpus-level embedding the hybrid methods share. Earlier experiments are the removed JEV arms (R21)."
     >
-      {spend.providers.map((row) => {
-        const share = Math.min(row.total_usd / row.budget_usd, 1)
-        const runs = spend.runs.filter((item) => item.provider === row.provider)
+      <p className="spend-total">{usd(spend.total_usd)}</p>
+      {spend.methods.map((row) => {
+        const share = spend.total_usd > 0 ? row.usd / spend.total_usd : 0
         return (
-          <div className="spend-row" key={row.provider}>
+          <div className="spend-row" key={row.method}>
             <div className="spend-head">
-              <strong>{providerName(row.provider)}</strong>
+              <strong>{methodName(row.method)}</strong>
               <span>
-                {usd(row.total_usd)} of {usd(row.budget_usd)} ({pct(row.total_usd / row.budget_usd)})
+                {usd(row.usd)} <span className="muted">({pct(share)})</span>
               </span>
             </div>
-            <div className="meter" role="img" aria-label={`${providerName(row.provider)} spend against its budget`}>
-              <div className="meter-fill" style={{ width: `${share * 100}%` }} />
+            <div className="meter" role="img" aria-label={`${methodName(row.method)}: ${pct(share)} of the total spend`}>
+              <div className="meter-fill" style={{ width: `${share * 100}%`, background: armColor(row.method) }} />
             </div>
-            <dl className="spend-lines">
-              <SpendLine label="Mining" usdValue={row.mining_usd} budget={row.budget_usd} />
-              <SpendLine label="Corpus-level preparation" usdValue={row.corpus_preparation_usd} budget={row.budget_usd} />
-              {runs.map((item) => (
-                <SpendLine key={item.run} label={`Run ${item.run}`} usdValue={item.run_usd} budget={row.budget_usd} />
-              ))}
-              <SpendLine label="Cache re-warms" usdValue={row.rewarms_usd} budget={row.budget_usd} />
-            </dl>
           </div>
         )
       })}
     </Panel>
-  )
-}
-
-/** One spend line: its label, its cost and its share of the provider's budget. */
-function SpendLine({ label, usdValue, budget }: { label: string; usdValue: number; budget: number }) {
-  return (
-    <div className="spend-line">
-      <dt>{label}</dt>
-      <dd>
-        {usd(usdValue)} <span className="muted">({pct(usdValue / budget)})</span>
-      </dd>
-    </div>
   )
 }
