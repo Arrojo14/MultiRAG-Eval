@@ -1,47 +1,62 @@
+/*
+ * Achromatic ledger: the chrome is ink and grey on a blue-grey ledger ground; the one hue,
+ * blue, marks the 4M context window, and the hybrid arms are ink and grey. Status hues
+ * (green, amber, red) appear only on answer labels and checks.
+ */
 :root {
   color-scheme: light;
-  --page: #f9f9f9;
+  --page: #f2f4f7;
   --surface: #ffffff;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --grid: #e7e7e7;
-  --axis: #c2c2c2;
-  --border: rgba(11, 11, 11, 0.1);
-  --good-text: #006c10;
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
-  --series-6: #008a17;
-  --status-good: #0aac23;
-  --status-warning: #fbb315;
-  --status-serious: #f18a59;
-  --status-critical: #dc3c3d;
-  --label-neutral: #9c9c9c;
-  --label-violet: #6a4ce2;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --raised: #f6f7f9;
+  --text-primary: #0a0a0a;
+  --text-secondary: #5f6368;
+  --grid: #ececec;
+  --axis: #d4d4d4;
+  --border: #e3e5e8;
+  --active: #e9ebee;
+  --good-text: #2e7d32;
+  /* Arms in ARM_ORDER: hybrid_vertex, jev, jev_vertex, full_context, hybrid_decisions, jev_bm25. */
+  --series-1: #141414;
+  --series-2: #c2c2c2;
+  --series-3: #a6a6a6;
+  --series-4: #1d5fbf;
+  --series-5: #8a8a8a;
+  --series-6: #d6d6d6;
+  --status-good: #2e7d32;
+  --status-warning: #d39b17;
+  --status-serious: #b5b5b5;
+  --status-critical: #c4242a;
+  --label-neutral: #dedede;
+  --label-disputed: #3d3d3d;
+  --font: 'Geist', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --grid: #303030;
-    --axis: #474747;
-    --border: rgba(255, 255, 255, 0.1);
-    --good-text: #53c556;
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --series-4: #d28e05;
-    --series-5: #e24d8b;
-    --series-6: #0aac23;
-    --label-neutral: #666666;
-    --label-violet: #9887ef;
+    --page: #0a0a0a;
+    --surface: #141414;
+    --raised: #1c1c1c;
+    --text-primary: #f2f2f2;
+    --text-secondary: #a8a8a8;
+    --grid: #262626;
+    --axis: #3d3d3d;
+    --border: #262626;
+    --active: #262626;
+    --good-text: #5cc463;
+    --series-1: #f2f2f2;
+    --series-2: #5a5a5a;
+    --series-3: #6e6e6e;
+    --series-4: #5b9bf0;
+    --series-5: #8f8f8f;
+    --series-6: #484848;
+    --status-good: #4caf50;
+    --status-warning: #d9a521;
+    --status-serious: #6b6b6b;
+    --status-critical: #e5566f;
+    --label-neutral: #3a3a3a;
+    --label-disputed: #c8c8c8;
   }
 }
 
@@ -54,7 +69,8 @@ body {
   background: var(--page);
   color: var(--text-primary);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -75,7 +91,7 @@ table {
 
 th,
 td {
-  padding: 4px 10px 4px 0;
+  padding: 8px 12px 8px 0;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--grid);
@@ -84,7 +100,21 @@ td {
 
 th {
   color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
+  vertical-align: bottom;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+table.figures td:not(:first-child),
+table.figures th:not(:first-child),
+table.ledger td:nth-child(n + 6),
+table.ledger th:nth-child(n + 6) {
+  text-align: right;
 }
 
 pre {
@@ -98,8 +128,18 @@ pre {
 select {
   font: inherit;
   color: inherit;
+  height: 36px;
   background: var(--surface);
   border: 1px solid var(--axis);
   border-radius: 6px;
-  padding: 4px 8px;
+  padding: 0 10px;
+}
+
+select:hover {
+  border-color: var(--text-secondary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--series-4);
+  outline-offset: 2px;
 }

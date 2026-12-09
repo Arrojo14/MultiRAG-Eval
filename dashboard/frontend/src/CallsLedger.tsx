@@ -19,7 +19,7 @@ export function CallsLedger({ groups }: { groups: CallsGroup[] | null }) {
         <p className="muted">No call has been recorded yet.</p>
       ) : (
         <div className="table-scroll">
-          <table>
+          <table className="ledger">
             <thead>
               <tr>
                 <th>Scope</th><th>Phase</th><th>Arm</th><th>Stage</th><th>Provider / model</th><th>Calls</th>

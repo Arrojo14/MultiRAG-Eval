@@ -71,7 +71,7 @@ export function BlockedDecisionsPanel({ rows }: { rows: BlockedRow[] }) {
       {rows.length === 0 ? (
         <p className="muted">No Decisions call has been recorded yet.</p>
       ) : (
-        <table>
+        <table className="figures">
           <thead>
             <tr><th>Stage</th><th>Blocked</th><th>Calls</th><th>Share</th><th></th></tr>
           </thead>
@@ -111,7 +111,7 @@ export function YearMismatchPanel({ rows }: { rows: YearMismatchRow[] }) {
       subtitle={`${mismatchCount} questions name a year other than their filing's fiscal year; accuracy and recall@10 beside the other questions`}
       note="JEV + BM25 (removed, R21) has recall only: it gives no answers."
     >
-      <table>
+      <table className="figures">
         <thead>
           <tr>
             <th>Arm</th>

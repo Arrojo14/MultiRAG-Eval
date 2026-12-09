@@ -10,7 +10,7 @@ const LABEL_STYLES: { label: string; text: string; color: string }[] = [
   { label: 'partially_correct', text: 'Partially correct', color: 'var(--status-warning)' },
   { label: 'incorrect', text: 'Incorrect', color: 'var(--status-critical)' },
   { label: 'no_answer', text: 'No answer', color: 'var(--status-serious)' },
-  { label: 'disputed', text: 'Disputed', color: 'var(--label-violet)' },
+  { label: 'disputed', text: 'Disputed', color: 'var(--label-disputed)' },
   { label: 'error', text: 'Error', color: 'var(--text-primary)' },
   { label: 'missing', text: 'Missing (not resolved)', color: 'var(--label-neutral)' },
 ]

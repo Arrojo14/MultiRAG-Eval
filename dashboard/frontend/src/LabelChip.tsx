@@ -3,7 +3,7 @@ const LABEL_COLORS: Record<string, string> = {
   partially_correct: 'var(--status-warning)',
   incorrect: 'var(--status-critical)',
   no_answer: 'var(--status-serious)',
-  disputed: 'var(--label-violet)',
+  disputed: 'var(--label-disputed)',
   error: 'var(--text-primary)',
 }
 const UNRESOLVED = 'unresolved'

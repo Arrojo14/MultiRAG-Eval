@@ -19,7 +19,7 @@ function gain(row: CorrectedAccuracy): string {
 
 function AccuracyTable({ rows }: { rows: CorrectedAccuracy[] }) {
   return (
-    <table>
+    <table className="figures">
       <thead>
         <tr>
           <th>Arm</th><th>Corrected key (headline)</th><th>95% CI</th>
@@ -44,7 +44,7 @@ function AccuracyTable({ rows }: { rows: CorrectedAccuracy[] }) {
 
 function PairsTable({ original, corrected }: { original: PairedDifference[]; corrected: PairedDifference[] }) {
   return (
-    <table>
+    <table className="figures">
       <thead>
         <tr><th>A minus B</th><th>Corrected key</th><th>Original key</th></tr>
       </thead>

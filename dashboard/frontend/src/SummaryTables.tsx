@@ -12,7 +12,7 @@ export function SummaryTables({ summary, headline }: { summary: RunSummary; head
     <details className="table-view">
       <summary>Table view</summary>
       <div className="table-scroll">
-        <table>
+        <table className="figures">
           <thead>
             <tr>
               <th>Arm</th><th>Answers stored (failed)</th><th>Strict accuracy{hasCorrectedKey && ' (corrected key)'}</th><th>95% CI</th>
@@ -53,7 +53,7 @@ export function SummaryTables({ summary, headline }: { summary: RunSummary; head
         </table>
       </div>
       <h3>Retrieval</h3>
-      <table>
+      <table className="figures">
         <thead>
           <tr><th>Arm</th><th>Questions</th><th>Recall@10</th><th>Hit@10</th><th>Recall@5</th><th>Hit@5</th></tr>
         </thead>
@@ -74,7 +74,7 @@ export function SummaryTables({ summary, headline }: { summary: RunSummary; head
         </tbody>
       </table>
       <h3>Paired accuracy difference (bootstrap)</h3>
-      <table>
+      <table className="figures">
         <thead>
           <tr><th>A minus B</th><th>Difference</th><th>95% interval</th></tr>
         </thead>
@@ -89,7 +89,7 @@ export function SummaryTables({ summary, headline }: { summary: RunSummary; head
         </tbody>
       </table>
       <h3>Break-even between arms</h3>
-      <table>
+      <table className="figures">
         <thead>
           <tr><th>A against B</th><th>Queries where total cost crosses</th></tr>
         </thead>
@@ -113,7 +113,7 @@ function StageTable({ summary, arms }: { summary: RunSummary; arms: string[] }) 
   return (
     <>
       <h3>Median latency per stage (local stages included)</h3>
-      <table>
+      <table className="figures">
         <thead>
           <tr><th>Stage</th>{arms.map((arm) => <th key={arm}>{armName(arm)}</th>)}</tr>
         </thead>

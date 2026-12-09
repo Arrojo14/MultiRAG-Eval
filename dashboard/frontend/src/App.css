@@ -1,31 +1,57 @@
 .app {
-  max-width: 1280px;
+  max-width: 1312px;
   margin: 0 auto;
-  padding: 16px 24px 48px;
+  padding: 28px 32px 64px;
 }
 
 .topbar {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  align-items: flex-end;
+  gap: 32px;
   flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.topbar h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.topbar h1::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: url('/favicon.svg') center / contain no-repeat;
 }
 
 .topbar nav {
   display: flex;
-  gap: 12px;
+  gap: 24px;
 }
 
 .topbar nav a {
   text-decoration: none;
   color: var(--text-secondary);
-  padding: 2px 0;
+  padding: 0 0 14px;
+  margin-bottom: -1px;
   border-bottom: 2px solid transparent;
+  transition: color 0.12s;
+}
+
+.topbar nav a:hover {
+  color: var(--text-primary);
 }
 
 .topbar nav a[aria-current='page'] {
   color: var(--text-primary);
+  font-weight: 500;
   border-bottom-color: var(--text-primary);
 }
 
@@ -41,14 +67,24 @@
 .banner {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--status-warning);
-  border-radius: 6px;
-  padding: 10px 14px;
+  border-radius: 8px;
+  padding: 20px 24px;
   margin-bottom: 16px;
+  display: grid;
+  gap: 6px;
+  max-width: none;
 }
 
 .banner p {
   margin: 0;
+  max-width: 980px;
+}
+
+.banner .caption {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .banner .muted,
@@ -67,7 +103,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
   gap: 16px;
   margin-bottom: 16px;
 }
@@ -90,25 +126,28 @@ table.adjudication td:nth-child(6) {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 14px 16px;
+  padding: 20px 24px;
   min-width: 0;
 }
 
 .panel h3 {
-  font-size: 14px;
-  margin-bottom: 2px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
 }
 
 .panel .subtitle {
   color: var(--text-secondary);
-  font-size: 12px;
-  margin: 0 0 8px;
+  font-size: 13px;
+  margin: 0 0 16px;
+  max-width: 64ch;
 }
 
 .panel .note {
   color: var(--text-secondary);
   font-size: 12px;
-  margin: 8px 0 0;
+  margin: 16px 0 0;
 }
 
 .legend {
@@ -127,15 +166,16 @@ table.adjudication td:nth-child(6) {
 }
 
 .swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   display: inline-block;
 }
 
 .tooltip {
   background: var(--surface);
   border: 1px solid var(--axis);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
   border-radius: 6px;
   padding: 8px 10px;
   font-size: 12px;
@@ -178,12 +218,13 @@ details.table-view summary {
 
 .chip {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 12px;
-  padding: 1px 8px 1px 6px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  padding: 2px 8px 2px 7px;
+  background: var(--raised);
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -205,6 +246,7 @@ details.table-view summary {
 
 .question-link:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .arm-card {
@@ -232,7 +274,7 @@ details.table-view summary {
 }
 
 .answer {
-  background: var(--page);
+  background: var(--raised);
   border-radius: 6px;
   padding: 8px 10px;
 }
@@ -247,7 +289,7 @@ details.table-view summary {
 
 .chunk.gold {
   border-left-color: var(--status-good);
-  background: color-mix(in srgb, var(--status-good) 8%, transparent);
+  background: color-mix(in srgb, var(--status-good) 6%, transparent);
 }
 
 .chunk summary {
@@ -566,7 +608,7 @@ details.table-view summary {
 }
 
 .filters select {
-  max-width: 640px;
+  max-width: min(640px, 100%);
 }
 
 .evidence-text {
@@ -585,8 +627,10 @@ details.table-view summary {
 }
 
 .section-title {
-  margin: 24px 0 8px;
-  font-size: 16px;
+  margin: 40px 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .stats {
@@ -601,13 +645,14 @@ details.table-view summary {
 }
 
 .stat-value {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .spend-row {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .spend-head {
@@ -616,18 +661,23 @@ details.table-view summary {
   gap: 12px;
 }
 
+.spend-head strong {
+  font-weight: 500;
+}
+
 .spend-total {
-  margin: 0 0 12px;
-  font-size: 1.6rem;
-  font-weight: 600;
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
 .meter {
   height: 8px;
-  margin: 4px 0;
+  margin: 6px 0;
   border-radius: 4px;
-  background: var(--grid);
+  background: var(--raised);
   overflow: hidden;
 }
 
@@ -635,4 +685,44 @@ details.table-view summary {
   height: 100%;
   min-width: 2px;
   background: var(--text-secondary);
+}
+
+/* Recharts measures label widths in an off-screen span; keep it out of the visible page. */
+#recharts_measurement_span {
+  visibility: hidden;
+}
+
+/* A lone last card in a two-up row takes the full width instead of leaving half the row empty. */
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+table.ledger {
+  font-size: 13px;
+}
+
+table.ledger td:nth-child(n + 6) {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 16px 48px;
+  }
+
+  .panel,
+  .banner {
+    padding: 16px;
+  }
+
+  .filters label,
+  .filters select {
+    max-width: 100%;
+  }
+
+  /* Wide tables scroll inside their card rather than pushing past the screen. */
+  .panel table {
+    display: block;
+    overflow-x: auto;
+  }
 }

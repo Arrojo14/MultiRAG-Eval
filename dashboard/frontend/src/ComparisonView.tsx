@@ -69,7 +69,7 @@ export function ComparisonView({ summary, caption, calls, correctedKey }: Compar
   return (
     <>
       <div className="banner">
-        {caption && <p><strong>{caption}</strong></p>}
+        {caption && <p className="caption">{caption}</p>}
         {correctedKey && (
           <p>
             Strict accuracy under the corrected answer key (R22): {headlineLine(headline)}. {correctedKey.headline_caveat}
