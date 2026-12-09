@@ -48,6 +48,22 @@ def read_jev_chunk_ids(store: Store) -> tuple[set[str], int]:
     return encoded, blocked
 
 
+def display_directory(directory: Path, root: Path) -> str:
+    """Name a directory for the page without the machine's own path.
+
+    Args:
+        directory: The directory, usually absolute.
+        root: The repository root the page names paths from.
+
+    Returns:
+        The path relative to the root, such as `data/lancedb`; the directory's own name when it
+        lies outside the root.
+    """
+    if not directory.is_relative_to(root):
+        return directory.name
+    return directory.relative_to(root).as_posix()
+
+
 def read_index_table(
     lancedb_dir: Path, chunk_ids: Collection[str]
 ) -> tuple[IndexTable | None, set[str]]:

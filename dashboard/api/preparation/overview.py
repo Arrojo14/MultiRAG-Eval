@@ -15,6 +15,7 @@ from dashboard.api.preparation.guarding_tests import list_guarding_tests
 from dashboard.api.preparation.index_status import (
     LANCEDB_STORE,
     POPULATE_STEPS,
+    display_directory,
     read_index_table,
     read_jev_chunk_ids,
 )
@@ -101,7 +102,9 @@ class PreparationOverviewBuilder:
             tests=list_guarding_tests(self._sources.tests_dir),
             index=IndexStatus(
                 store=LANCEDB_STORE,
-                directory=str(self._sources.lancedb_dir),
+                directory=display_directory(
+                    self._sources.lancedb_dir, self._sources.corpus.data_dir.parent
+                ),
                 built=table is not None,
                 table=table,
                 database_path="data/benchmark.sqlite",
