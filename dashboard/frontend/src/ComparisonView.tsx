@@ -13,6 +13,7 @@ import { ms, pct, usd } from './format'
 import { headlineAccuracy } from './headline'
 import type { HeadlineAccuracy } from './headline'
 import { ProjectionPanel } from './ProjectionPanel'
+import { correctedKeyOfRunArms, summaryOfRunArms, unrunArms } from './runArms'
 import { SpendPanel } from './SpendPanel'
 import { SummaryTables } from './SummaryTables'
 import type { CallsGroup, CorrectedKey, RunSummary } from './types'
@@ -22,6 +23,7 @@ const PILOT_PREPARATION_TITLE = 'Corpus preparation so far'
 const FULL_PREPARATION_TITLE = 'Preparation cost'
 const FOOTNOTE_MARK = '†'
 const ATTRIBUTED_ARMS = new Set(['jev', 'jev_vertex'])
+const FULL_CONTEXT_ARM = 'full_context'
 
 interface ComparisonViewProps {
   summary: RunSummary
@@ -57,7 +59,10 @@ function failedArms(summary: RunSummary): string {
 }
 
 /** The comparison view: quality, retrieval, cost, latency, spend, projection and the calls ledger. */
-export function ComparisonView({ summary, caption, calls, correctedKey }: ComparisonViewProps) {
+export function ComparisonView({ summary: runSummary, caption, calls, correctedKey: runKey }: ComparisonViewProps) {
+  const unrun = unrunArms(runSummary)
+  const summary = summaryOfRunArms(runSummary, unrun)
+  const correctedKey = correctedKeyOfRunArms(runKey, unrun)
   const { quality, retrieval, cost_latency: cost } = summary
   const isPilot = summary.run_id === PILOT_RUN
   const failed = failedArms(summary)
@@ -82,6 +87,9 @@ export function ComparisonView({ summary, caption, calls, correctedKey }: Compar
           {summary.price_table_date}. {answered.length} of {ANSWERING_ARMS.length} arms have answers{removed > 0 && `, ${removed} of them removed from the code after the run (R21), their stored results kept`}.
         </p>
         {failed && <p>Answers stored with an error (judged as error): {failed}.</p>}
+        {unrun.size > 0 && (
+          <p className="muted">Not run in this run, so left out of every figure: {[...unrun].map(armName).join(', ')}.</p>
+        )}
       </div>
       <h2 className="section-title">Quality</h2>
       <div className="grid">
@@ -172,7 +180,7 @@ export function ComparisonView({ summary, caption, calls, correctedKey }: Compar
         <Panel title="Latency, p95" subtitle="Nearest rank, warm questions">
           <ArmBarChart data={armData(cost.latency, (row) => row.p95_ms)} format={ms} />
         </Panel>
-        <ArmThreePanel line={cost.full_context} />
+        {!unrun.has(FULL_CONTEXT_ARM) && <ArmThreePanel line={cost.full_context} />}
         <BlockedDecisionsPanel rows={cost.blocked_decisions} />
         <Panel title="Break-even" subtitle="Total cost against number of queries; dots mark crossing points">
           <BreakEvenChart cost={cost} />
