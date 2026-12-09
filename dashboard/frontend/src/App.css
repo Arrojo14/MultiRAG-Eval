@@ -372,7 +372,6 @@ details.table-view summary {
   gap: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--axis);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
@@ -403,6 +402,57 @@ details.table-view summary {
   align-self: flex-start;
 }
 
+.pipeline {
+  margin: 0 0 16px;
+}
+
+.pipeline svg {
+  display: block;
+  overflow: visible;
+}
+
+.pipeline .pipeline-narrow {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .pipeline .pipeline-wide {
+    display: none;
+  }
+
+  .pipeline .pipeline-narrow {
+    display: block;
+    max-width: 480px;
+  }
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 12px 12px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.pipeline-step strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pipeline-step code {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.pipeline-step .chip {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .rules {
   margin: 0;
   padding-left: 18px;
@@ -427,7 +477,7 @@ details.table-view summary {
 
 .page-explorer {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
   gap: 16px;
   align-items: start;
 }
@@ -445,8 +495,7 @@ details.table-view summary {
   border: 1px solid var(--border);
 }
 
-.traced,
-.page-explorer .panel:last-child {
+.traced {
   max-height: 760px;
   overflow: auto;
 }
@@ -461,18 +510,18 @@ details.table-view summary {
   padding: 1px 0;
 }
 
+/* Chunks and filings alternate two tones, the same in the page text and in the chunk list. */
 .tone-a {
-  --tone: var(--series-1);
+  --tone: var(--chunk-a);
 }
 
 .tone-b {
-  --tone: var(--series-2);
+  --tone: var(--chunk-b);
 }
 
 .seg.tone-a,
 .seg.tone-b {
   background: color-mix(in srgb, var(--tone) 14%, transparent);
-  box-shadow: inset 3px 0 0 var(--tone);
 }
 
 .seg.active {
@@ -491,22 +540,46 @@ details.table-view summary {
 }
 
 .chunk-card {
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 7%, var(--surface));
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   margin-bottom: 8px;
+  min-width: 0;
 }
 
 .chunk-card.active {
-  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  background: color-mix(in srgb, var(--tone) 16%, var(--surface));
 }
 
 .chunk-card-head {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   font-weight: 600;
+}
+
+.chunk-card-head code {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chunk-card-head code::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.chunk-card-head > span {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .chunk-card summary {

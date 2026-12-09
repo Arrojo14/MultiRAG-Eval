@@ -28,6 +28,9 @@
   --status-critical: #c4242a;
   --label-neutral: #dedede;
   --label-disputed: #3d3d3d;
+  /* Two alternating tones that tell neighbouring chunks (and filings) apart. */
+  --chunk-a: #257de0;
+  --chunk-b: #f47230;
   --font: 'Geist', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-family: var(--font);
 }
@@ -57,6 +60,8 @@
     --status-critical: #e5566f;
     --label-neutral: #3a3a3a;
     --label-disputed: #c8c8c8;
+    --chunk-a: #338ced;
+    --chunk-b: #e76624;
   }
 }
 

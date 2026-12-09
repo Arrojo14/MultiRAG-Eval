@@ -2,31 +2,64 @@ import { ChunkTokenHistogram } from '../charts/ChunkTokenHistogram'
 import { Panel } from '../charts/Panel'
 import { tokens } from '../format'
 import type { PreparationOverview } from '../preparationTypes'
-import { StatusChip } from './StatusChip'
-
-interface FlowStepProps {
-  title: string
-  detail: string
-  file: string
-  status: 'pass' | 'pending'
-  statusText: string
-}
-
-function FlowStep({ title, detail, file, status, statusText }: FlowStepProps) {
-  return (
-    <li className="flow-step">
-      <strong>{title}</strong>
-      <span>{detail}</span>
-      <code>{file}</code>
-      <StatusChip status={status} text={statusText} />
-    </li>
-  )
-}
+import { PipelineDiagram } from './PipelineDiagram'
+import type { PipelineStep } from './PipelineDiagram'
 
 /** Question 1: the pipeline from PDF to chunks to index, with the chunker's real rules. */
 export function PipelineSection({ overview }: { overview: PreparationOverview }) {
   const { rules, totals, index } = overview
   const separator = JSON.stringify(rules.block_separator)
+  const steps: PipelineStep[] = [
+    {
+      title: 'PDF filings',
+      detail: `${totals.filings} filings, ${tokens(totals.pages)} pages`,
+      file: 'data/raw/pdfs/{doc}.pdf',
+      status: 'pass',
+      statusText: 'fetched',
+    },
+    {
+      title: 'Parse per page',
+      detail: `pymupdf4llm, page_chunks=True; ${tokens(totals.page_tokens)} ${rules.tokenizer} tokens, ${totals.empty_pages} empty pages`,
+      file: 'data/parsed/{doc}.pages.jsonl',
+      status: 'pass',
+      statusText: 'parsed',
+    },
+    {
+      title: 'Split into blocks',
+      detail: 'heading = a line starting with #; table = consecutive lines starting with |; paragraph = any other run of lines up to a blank line',
+      file: 'corpus/chunking.py _split_page',
+      status: 'pass',
+      statusText: 'deterministic',
+    },
+    {
+      title: 'Pack blocks into chunks',
+      detail: `${tokens(totals.chunks)} chunks, median ${totals.median_tokens} tokens, largest ${totals.max_tokens}`,
+      file: 'data/chunks/chunks.jsonl',
+      status: 'pass',
+      statusText: 'chunked',
+    },
+    {
+      title: 'Embed (paid)',
+      detail: `gemini-embedding-2, text "title: {header} | text: {body}"; ${tokens(index.embedded_chunks)} of ${tokens(index.scope_chunks)} embedded`,
+      file: 'data/benchmark.sqlite, table embeddings',
+      status: index.embedded_chunks === index.scope_chunks ? 'pass' : 'pending',
+      statusText: index.embedded_chunks > 0 ? `${tokens(index.embedded_chunks)} embedded` : 'not run yet',
+    },
+    {
+      title: 'JEV-encode (removed, R21; stored)',
+      detail: `gemini-decision-1 asks the frozen parameters of every chunk; ${tokens(index.jev_encoded_chunks)} of ${tokens(index.scope_chunks)} encoded, ${tokens(index.jev_blocked_chunks)} blocked (stored neutral)`,
+      file: 'data/benchmark.sqlite, table jev_vectors',
+      status: index.jev_encoded_chunks === index.scope_chunks ? 'pass' : 'pending',
+      statusText: index.jev_encoded_chunks > 0 ? `${tokens(index.jev_encoded_chunks)} encoded` : 'not run yet',
+    },
+    {
+      title: 'Index in LanceDB',
+      detail: 'table chunks: vector search + BM25 full-text, fused with weighted RRF, 90% semantic by default (not Chroma); rebuilt by every prepare',
+      file: 'data/lancedb/',
+      status: index.built ? 'pass' : 'pending',
+      statusText: index.built ? 'built' : 'not built yet',
+    },
+  ]
   return (
     <section className="prep-section">
       <h2>1. What is the chunking process?</h2>
@@ -34,57 +67,7 @@ export function PipelineSection({ overview }: { overview: PreparationOverview })
         One parse is shared by every arm. The retrieval arms get chunks; the full-context arm gets the same parsed
         pages rendered whole (section 5).
       </p>
-      <ol className="flow">
-        <FlowStep
-          title="PDF filings"
-          detail={`${totals.filings} filings, ${tokens(totals.pages)} pages`}
-          file="data/raw/pdfs/{doc}.pdf"
-          status="pass"
-          statusText="fetched"
-        />
-        <FlowStep
-          title="Parse per page"
-          detail={`pymupdf4llm, page_chunks=True; ${tokens(totals.page_tokens)} ${rules.tokenizer} tokens, ${totals.empty_pages} empty pages`}
-          file="data/parsed/{doc}.pages.jsonl"
-          status="pass"
-          statusText="parsed"
-        />
-        <FlowStep
-          title="Split into blocks"
-          detail="heading = a line starting with #; table = consecutive lines starting with |; paragraph = any other run of lines up to a blank line"
-          file="corpus/chunking.py _split_page"
-          status="pass"
-          statusText="deterministic"
-        />
-        <FlowStep
-          title="Pack blocks into chunks"
-          detail={`${tokens(totals.chunks)} chunks, median ${totals.median_tokens} tokens, largest ${totals.max_tokens}`}
-          file="data/chunks/chunks.jsonl"
-          status="pass"
-          statusText="chunked"
-        />
-        <FlowStep
-          title="Embed (paid)"
-          detail={`gemini-embedding-2, text "title: {header} | text: {body}"; ${tokens(index.embedded_chunks)} of ${tokens(index.scope_chunks)} embedded`}
-          file="data/benchmark.sqlite, table embeddings"
-          status={index.embedded_chunks === index.scope_chunks ? 'pass' : 'pending'}
-          statusText={index.embedded_chunks > 0 ? `${tokens(index.embedded_chunks)} embedded` : 'not run yet'}
-        />
-        <FlowStep
-          title="JEV-encode (removed, R21; stored)"
-          detail={`gemini-decision-1 asks the frozen parameters of every chunk; ${tokens(index.jev_encoded_chunks)} of ${tokens(index.scope_chunks)} encoded, ${tokens(index.jev_blocked_chunks)} blocked (stored neutral)`}
-          file="data/benchmark.sqlite, table jev_vectors"
-          status={index.jev_encoded_chunks === index.scope_chunks ? 'pass' : 'pending'}
-          statusText={index.jev_encoded_chunks > 0 ? `${tokens(index.jev_encoded_chunks)} encoded` : 'not run yet'}
-        />
-        <FlowStep
-          title="Index in LanceDB"
-          detail="table chunks: vector search + BM25 full-text, fused with weighted RRF, 90% semantic by default (not Chroma); rebuilt by every prepare"
-          file="data/lancedb/"
-          status={index.built ? 'pass' : 'pending'}
-          statusText={index.built ? 'built' : 'not built yet'}
-        />
-      </ol>
+      <PipelineDiagram steps={steps} />
       <div className="grid">
         <Panel title="Packing rules" subtitle="Constants and logic of corpus/chunking.py, read from the code">
           <ul className="rules">
